@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(powershell.exe -Command \"cd ''D:\\\\Rahul Vijayraghavan\\\\Pojects\\\\Team\\\\Major Project Pseudo''; if \\(Test-Path ''Urban_Mobility_Project''\\) { Rename-Item ''Urban_Mobility_Project'' ''member-4-ML''; Write-Host ''Successfully renamed to member-4-ML'' } else { Write-Host ''Folder already renamed or does not exist'' }\")"
+    ]
+  }
+}

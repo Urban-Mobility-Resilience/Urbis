@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # M3 Backend Service
+  m3-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: m3-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - DATABASE_URL=postgresql://urbanmobility:password@postgres:5432/urbanmobility_m3
+      - REDIS_URL=redis://redis:6379
+      - ML_API_URL=http://host.docker.internal:8000
+      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-your-super-secret-refresh-key-change-in-production}
+      - JWT_EXPIRES_IN=15m
+      - JWT_REFRESH_EXPIRES_IN=7d
+      - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000,http://localhost:19006
+      - RATE_LIMIT_WINDOW_MS=60000
+      - RATE_LIMIT_MAX_REQUESTS=100
+      - AUTH_RATE_LIMIT_MAX=5
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    networks:
+      - m3-network
+    command: sh -c "npx prisma migrate deploy && npm start"
+
+  # PostgreSQL Database (Separate for M3)
+  postgres:
+    image: postgres:15-alpine
+    container_name: m3-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: urbanmobility_m3
+      POSTGRES_USER: urbanmobility
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - m3-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U urbanmobility -d urbanmobility_m3"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: m3-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - m3-network
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  m3-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local

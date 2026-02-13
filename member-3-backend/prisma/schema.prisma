@@ -1,0 +1,321 @@
+// Prisma Schema for M3 Backend
+// Urban Mobility & Environmental Resilience Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// AUTHENTICATION & USER MANAGEMENT
+// ============================================================================
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  username      String    @unique
+  passwordHash  String    @map("password_hash")
+  firstName     String?   @map("first_name")
+  lastName      String?   @map("last_name")
+  phone         String?
+  role          UserRole  @default(USER)
+  isActive      Boolean   @default(true) @map("is_active")
+  emailVerified Boolean   @default(false) @map("email_verified")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  lastLoginAt   DateTime? @map("last_login_at")
+
+  // Relations
+  refreshTokens   RefreshToken[]
+  savedLocations  SavedLocation[]
+  trips           Trip[]
+  searchHistory   SearchHistory[]
+  telemetryEvents TelemetryEvent[]
+  issueReports    IssueReport[]
+  notifications   Notification[]
+  preferences     UserPreferences?
+
+  @@index([email])
+  @@index([username])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  tokenHash  String    @map("token_hash")
+  deviceInfo Json?     @map("device_info")
+  ipAddress  String?   @map("ip_address")
+  expiresAt  DateTime  @map("expires_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  lastUsedAt DateTime  @default(now()) @map("last_used_at")
+  revoked    Boolean   @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  tokenHash String   @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+// ============================================================================
+// M2 MOBILE APP - SAVED LOCATIONS
+// ============================================================================
+
+model SavedLocation {
+  id           String   @id @default(uuid())
+  userId       String   @map("user_id")
+  locationType String   @map("location_type") // 'home', 'work', 'favorite'
+  name         String
+  address      String?
+  latitude     Float
+  longitude    Float
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, locationType, name])
+  @@index([userId])
+  @@index([locationType])
+  @@map("saved_locations")
+}
+
+// ============================================================================
+// M2 MOBILE APP - TRIP HISTORY
+// ============================================================================
+
+model Trip {
+  id              String    @id @default(uuid())
+  userId          String    @map("user_id")
+  originLat       Float     @map("origin_lat")
+  originLng       Float     @map("origin_lng")
+  originAddress   String?   @map("origin_address")
+  destinationLat  Float     @map("destination_lat")
+  destinationLng  Float     @map("destination_lng")
+  destinationAddress String? @map("destination_address")
+  mode            String    // 'driving', 'walking', 'transit'
+  routeData       Json      @map("route_data")
+  distanceKm      Float?    @map("distance_km")
+  durationMin     Float?    @map("duration_min")
+  avgPollutionUgm3 Float?   @map("avg_pollution_ugm3")
+  startedAt       DateTime? @map("started_at")
+  completedAt     DateTime? @map("completed_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([mode])
+  @@map("trips")
+}
+
+// ============================================================================
+// M2 MOBILE APP - SEARCH HISTORY
+// ============================================================================
+
+model SearchHistory {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  query      String
+  resultType String?  @map("result_type") // 'place', 'address', 'coordinates'
+  resultData Json?    @map("result_data")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("search_history")
+}
+
+// ============================================================================
+// M2 MOBILE APP - USER PREFERENCES
+// ============================================================================
+
+model UserPreferences {
+  userId               String   @id @map("user_id")
+  units                String   @default("metric") // 'metric' or 'imperial'
+  theme                String   @default("auto") // 'light', 'dark', 'auto'
+  language             String   @default("en")
+  notificationsEnabled Boolean  @default(true) @map("notifications_enabled")
+  defaultMode          String?  @map("default_mode") // 'driving', 'walking', 'transit'
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+// ============================================================================
+// M2 MOBILE APP - TELEMETRY EVENTS
+// ============================================================================
+
+model TelemetryEvent {
+  id         String   @id @default(uuid())
+  userId     String?  @map("user_id")
+  eventName  String   @map("event_name")
+  eventData  Json?    @map("event_data")
+  deviceInfo Json?    @map("device_info")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([eventName])
+  @@index([createdAt])
+  @@map("telemetry_events")
+}
+
+// ============================================================================
+// M2 MOBILE APP - ISSUE REPORTS (with photos)
+// ============================================================================
+
+model IssueReport {
+  id              String   @id @default(uuid())
+  userId          String   @map("user_id")
+  issueType       String   @map("issue_type") // 'traffic', 'pollution', 'infrastructure', 'other'
+  title           String
+  description     String?
+  latitude        Float
+  longitude       Float
+  locationAddress String?  @map("location_address")
+  photos          Json     @default("[]") // Array of photo URLs
+  status          String   @default("open") // 'open', 'in_progress', 'resolved', 'closed'
+  priority        String   @default("medium") // 'low', 'medium', 'high', 'critical'
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("issue_reports")
+}
+
+// ============================================================================
+// M1 WEBSITE - SYSTEM SETTINGS
+// ============================================================================
+
+model SystemSetting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       Json
+  description String?
+  updatedBy   String?  @map("updated_by")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
+
+// ============================================================================
+// M1 WEBSITE - REPORTS METADATA
+// ============================================================================
+
+model Report {
+  id           String    @id @default(uuid())
+  title        String
+  type         String    // 'Performance', 'Environmental', 'Security', 'Predictive', 'Financial', 'Maintenance'
+  format       String    // 'PDF', 'CSV', 'JSON', 'XLSX'
+  status       String    @default("Ready") // 'Ready', 'Generating', 'Scheduled', 'Failed'
+  filePath     String?   @map("file_path")
+  fileSizeBytes BigInt?  @map("file_size_bytes")
+  generatedBy  String?   @map("generated_by")
+  generatedAt  DateTime? @map("generated_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@index([type])
+  @@index([status])
+  @@index([createdAt])
+  @@map("reports")
+}
+
+// ============================================================================
+// SHARED - NOTIFICATIONS
+// ============================================================================
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  type      String    // 'pollution_alert', 'traffic_alert', 'system', 'report_ready'
+  title     String
+  message   String
+  data      Json?     // Additional data payload
+  read      Boolean   @default(false)
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([read])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+// ============================================================================
+// ML API CACHE
+// ============================================================================
+
+model MLPredictionCache {
+  id             String   @id @default(uuid())
+  cacheKey       String   @unique @map("cache_key")
+  predictionType String   @map("prediction_type") // 'pollution', 'traffic', 'route'
+  inputHash      String   @map("input_hash")
+  outputData     Json     @map("output_data")
+  expiresAt      DateTime @map("expires_at")
+  createdAt      DateTime @default(now()) @map("created_at")
+  hitCount       Int      @default(0) @map("hit_count")
+
+  @@index([cacheKey])
+  @@index([expiresAt])
+  @@index([predictionType])
+  @@map("ml_predictions_cache")
+}
+
+// ============================================================================
+// AUDIT LOG
+// ============================================================================
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  userId       String?  @map("user_id")
+  action       String
+  resourceType String?  @map("resource_type")
+  resourceId   String?  @map("resource_id")
+  changes      Json?
+  ipAddress    String?  @map("ip_address")
+  userAgent    String?  @map("user_agent")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

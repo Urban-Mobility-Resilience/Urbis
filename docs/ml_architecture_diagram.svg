@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22cm" height="14cm" viewBox="0 0 831 529">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000015"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="831" height="529" fill="#ffffff" rx="10"/>
+
+  <!-- Title Bar -->
+  <rect x="0" y="0" width="831" height="42" rx="10" fill="#1e293b"/>
+  <rect x="0" y="30" width="831" height="12" fill="#1e293b"/>
+  <text x="415" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial, sans-serif" font-size="15" font-weight="bold">ML Service Architecture  —  FastAPI · Python · Port 8000</text>
+
+  <!-- ══════════ LAYER 1: INPUT DATA ══════════ -->
+  <text x="415" y="68" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="2">INPUT DATA</text>
+  <line x1="25" y1="73" x2="806" y2="73" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Weather & Pollution -->
+  <rect x="60" y="80" width="220" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="170" y="100" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">Weather &amp; Pollution Data</text>
+  <text x="170" y="117" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Temp · Humidity · Wind · PM2.5</text>
+  <text x="170" y="129" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Open-Meteo · OpenAQ / CPCB</text>
+
+  <!-- Traffic Sensors -->
+  <rect x="305" y="80" width="220" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="415" y="100" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">Traffic Sensor Data</text>
+  <text x="415" y="117" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Flow (veh/h) · Speed (km/h)</text>
+  <text x="415" y="129" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Road Sensors · OSM Network</text>
+
+  <!-- Map / Location -->
+  <rect x="550" y="80" width="220" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="660" y="100" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">Location &amp; Map Data</text>
+  <text x="660" y="117" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Lat · Lng · Hour · Day</text>
+  <text x="660" y="129" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">OSM Graph · Cyclic Encoding</text>
+
+  <!-- Arrows down -->
+  <line x1="170" y1="132" x2="170" y2="175" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="415" y1="132" x2="415" y2="175" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="660" y1="132" x2="660" y2="175" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Preprocessing bar -->
+  <rect x="25" y="176" width="781" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="415" y="196" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Preprocessing:  StandardScaler  ·  Lag &amp; Rolling Features  ·  IQR Outlier Removal</text>
+
+  <!-- ══════════ LAYER 2: ML MODELS ══════════ -->
+  <text x="415" y="222" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="2">ML MODELS</text>
+
+  <!-- Arrows down -->
+  <line x1="170" y1="206" x2="170" y2="228" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="415" y1="206" x2="415" y2="228" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="660" y1="206" x2="660" y2="228" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Pollution Model -->
+  <rect x="25" y="230" width="248" height="130" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="25" y="230" width="248" height="28" rx="8" fill="#1d4ed8"/>
+  <rect x="25" y="244" width="248" height="14" fill="#1d4ed8"/>
+  <text x="149" y="250" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Pollution Prediction</text>
+  <text x="149" y="272" text-anchor="middle" fill="#1e40af" font-family="Arial, sans-serif" font-size="10" font-weight="bold">XGBoost Regressor</text>
+  <text x="149" y="287" text-anchor="middle" fill="#1e40af" font-family="Arial, sans-serif" font-size="10" font-weight="bold">43 Features  ·  R² = 0.936</text>
+  <line x1="45" y1="296" x2="253" y2="296" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="149" y="311" text-anchor="middle" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Output: PM2.5 (µg/m³)</text>
+  <text x="149" y="326" text-anchor="middle" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Health Status (India NAAQS)</text>
+
+  <!-- Traffic Model -->
+  <rect x="291" y="230" width="248" height="130" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="291" y="230" width="248" height="28" rx="8" fill="#1d4ed8"/>
+  <rect x="291" y="244" width="248" height="14" fill="#1d4ed8"/>
+  <text x="415" y="250" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Traffic Forecasting</text>
+  <text x="415" y="272" text-anchor="middle" fill="#1e40af" font-family="Arial, sans-serif" font-size="10" font-weight="bold">2-Layer LSTM  (PyTorch)</text>
+  <text x="415" y="287" text-anchor="middle" fill="#1e40af" font-family="Arial, sans-serif" font-size="10" font-weight="bold">8 Features × 12 Steps  ·  R² = 0.66</text>
+  <line x1="311" y1="296" x2="519" y2="296" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="415" y="311" text-anchor="middle" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Output: Flow · Speed</text>
+  <text x="415" y="326" text-anchor="middle" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Congestion Level (15 min ahead)</text>
+
+  <!-- Route Optimizer -->
+  <rect x="557" y="230" width="248" height="130" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="557" y="230" width="248" height="28" rx="8" fill="#1d4ed8"/>
+  <rect x="557" y="244" width="248" height="14" fill="#1d4ed8"/>
+  <text x="681" y="250" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Route Optimization</text>
+  <text x="681" y="272" text-anchor="middle" fill="#1e40af" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Multi-objective A*</text>
+  <text x="681" y="287" text-anchor="middle" fill="#1e40af" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Weights: Time · Distance · Pollution</text>
+  <line x1="577" y1="296" x2="785" y2="296" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="681" y="311" text-anchor="middle" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Output: Route · CO₂ · Eco Score</text>
+  <text x="681" y="326" text-anchor="middle" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Fastest · Shortest · Cleanest Air</text>
+
+  <!-- Arrows down -->
+  <line x1="149" y1="360" x2="149" y2="390" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="415" y1="360" x2="415" y2="390" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="681" y1="360" x2="681" y2="390" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ══════════ LAYER 3: FASTAPI ══════════ -->
+  <rect x="25" y="391" width="781" height="54" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="25" y="391" width="781" height="26" rx="8" fill="#166534"/>
+  <rect x="25" y="405" width="781" height="12" fill="#166534"/>
+  <text x="415" y="410" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">FastAPI REST Server</text>
+  <text x="415" y="438" text-anchor="middle" fill="#15803d" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Serves all 3 ML models via REST  ·  In-memory caching to avoid redundant inference</text>
+
+  <!-- Footer -->
+  <line x1="25" y1="462" x2="806" y2="462" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="415" y="472" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Urban Mobility &amp; Environmental Resilience Platform  —  ML Service  |  DSU Major Project  |  2026</text>
+</svg>

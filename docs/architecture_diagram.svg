@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22cm" height="14cm" viewBox="0 0 831 529">
+  <defs>
+    <linearGradient id="webGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="mobileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="backendGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d1fae5"/>
+      <stop offset="100%" style="stop-color:#a7f3d0"/>
+    </linearGradient>
+    <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fee2e2"/>
+      <stop offset="100%" style="stop-color:#fecaca"/>
+    </linearGradient>
+    <linearGradient id="redisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fce7f3"/>
+      <stop offset="100%" style="stop-color:#fbcfe8"/>
+    </linearGradient>
+    <linearGradient id="mlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fef3c7"/>
+      <stop offset="100%" style="stop-color:#fde68a"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000022"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#8b5cf6"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrowPink" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#ec4899"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="831" height="529" fill="#f8fafc" rx="12"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="831" height="38" rx="12" fill="#1e293b"/>
+  <rect x="0" y="26" width="831" height="12" fill="#1e293b"/>
+  <text x="415" y="25" text-anchor="middle" fill="#f1f5f9" font-family="Arial, sans-serif" font-size="15" font-weight="bold" letter-spacing="0.5">Urban Mobility &amp; Environmental Resilience Platform — System Architecture</text>
+
+  <!-- ─────────── CLIENT LAYER ─────────── -->
+  <text x="24" y="56" fill="#475569" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="2">CLIENT LAYER</text>
+  <line x1="24" y1="60" x2="620" y2="60" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Web Dashboard Box -->
+  <rect x="40" y="66" width="220" height="104" rx="10" fill="url(#webGrad)" filter="url(#shadow)"/>
+  <rect x="40" y="66" width="220" height="28" rx="10" fill="#1e40af"/>
+  <rect x="40" y="82" width="220" height="12" fill="#1e40af"/>
+  <text x="150" y="85" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Web Dashboard</text>
+  <text x="150" y="97" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Admin Interface — React</text>
+  <rect x="52" y="101" width="58" height="30" rx="5" fill="#1d4ed8" opacity="0.6"/>
+  <text x="81" y="113" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">KPI Dashboard</text>
+  <text x="81" y="125" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Metrics &amp; Alerts</text>
+  <rect x="119" y="101" width="58" height="30" rx="5" fill="#1d4ed8" opacity="0.6"/>
+  <text x="148" y="113" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Map View</text>
+  <text x="148" y="125" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Live Data Points</text>
+  <rect x="186" y="101" width="62" height="30" rx="5" fill="#1d4ed8" opacity="0.6"/>
+  <text x="217" y="113" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Reports</text>
+  <text x="217" y="125" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Analytics</text>
+  <text x="150" y="160" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Port 5173</text>
+
+  <!-- Mobile App Box -->
+  <rect x="300" y="66" width="220" height="104" rx="10" fill="url(#mobileGrad)" filter="url(#shadow)"/>
+  <rect x="300" y="66" width="220" height="28" rx="10" fill="#4c1d95"/>
+  <rect x="300" y="82" width="220" height="12" fill="#4c1d95"/>
+  <text x="410" y="85" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Mobile App</text>
+  <text x="410" y="97" text-anchor="middle" fill="#ede9fe" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Commuter Interface — React Native</text>
+  <rect x="312" y="101" width="58" height="30" rx="5" fill="#6d28d9" opacity="0.6"/>
+  <text x="341" y="113" text-anchor="middle" fill="#ede9fe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Trip Tracker</text>
+  <text x="341" y="125" text-anchor="middle" fill="#ddd6fe" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Routes &amp; Stats</text>
+  <rect x="379" y="101" width="58" height="30" rx="5" fill="#6d28d9" opacity="0.6"/>
+  <text x="408" y="113" text-anchor="middle" fill="#ede9fe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Locations</text>
+  <text x="408" y="125" text-anchor="middle" fill="#ddd6fe" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Home &amp; Work</text>
+  <rect x="446" y="101" width="62" height="30" rx="5" fill="#6d28d9" opacity="0.6"/>
+  <text x="477" y="113" text-anchor="middle" fill="#ede9fe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Issue Report</text>
+  <text x="477" y="125" text-anchor="middle" fill="#ddd6fe" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">With Photos</text>
+  <text x="410" y="160" text-anchor="middle" fill="#ede9fe" font-family="Arial, sans-serif" font-size="9" font-weight="bold">iOS &amp; Android</text>
+
+  <!-- ARROWS: Client → Backend -->
+  <line x1="150" y1="170" x2="150" y2="212" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowBlue)"/>
+  <rect x="103" y="184" width="50" height="16" rx="3" fill="#eff6ff"/>
+  <text x="128" y="196" text-anchor="middle" fill="#3b82f6" font-family="Arial, sans-serif" font-size="9" font-weight="bold">HTTPS</text>
+
+  <line x1="410" y1="170" x2="410" y2="212" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowPurple)"/>
+  <rect x="370" y="184" width="60" height="16" rx="3" fill="#f5f3ff"/>
+  <text x="400" y="196" text-anchor="middle" fill="#8b5cf6" font-family="Arial, sans-serif" font-size="9" font-weight="bold">REST API</text>
+
+  <!-- ─────────── BACKEND LAYER ─────────── -->
+  <text x="24" y="210" fill="#475569" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="2">BACKEND LAYER</text>
+  <line x1="24" y1="214" x2="620" y2="214" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Backend Big Box -->
+  <rect x="40" y="220" width="578" height="118" rx="10" fill="url(#backendGrad)" stroke="#6ee7b7" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="40" y="220" width="578" height="28" rx="10" fill="#065f46"/>
+  <rect x="40" y="236" width="578" height="12" fill="#065f46"/>
+  <text x="329" y="239" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Backend API  —  Node.js + Express  |  Port 4000</text>
+
+  <!-- Auth -->
+  <rect x="53" y="254" width="95" height="72" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="100" y="268" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Authentication</text>
+  <text x="100" y="281" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">JWT Tokens</text>
+  <text x="100" y="293" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Refresh Tokens</text>
+  <text x="100" y="305" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Rate Limiting</text>
+  <text x="100" y="317" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Role-Based Access</text>
+
+  <!-- Web APIs -->
+  <rect x="158" y="254" width="105" height="72" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="210" y="268" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Web APIs</text>
+  <text x="210" y="281" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">KPI Endpoints</text>
+  <text x="210" y="293" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Map Data</text>
+  <text x="210" y="305" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Reports</text>
+  <text x="210" y="317" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">User Management</text>
+
+  <!-- Mobile APIs -->
+  <rect x="273" y="254" width="110" height="72" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="328" y="268" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Mobile APIs</text>
+  <text x="328" y="281" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Saved Locations</text>
+  <text x="328" y="293" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Trip History</text>
+  <text x="328" y="305" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Issue Reports</text>
+  <text x="328" y="317" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Preferences</text>
+
+  <!-- ML Proxy -->
+  <rect x="393" y="254" width="115" height="72" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="450" y="268" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">ML Proxy</text>
+  <text x="450" y="281" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Pollution Prediction</text>
+  <text x="450" y="293" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Traffic Prediction</text>
+  <text x="450" y="305" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Route Optimization</text>
+  <text x="450" y="317" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Redis Caching</text>
+
+  <!-- File Upload -->
+  <rect x="518" y="254" width="86" height="72" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="561" y="268" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">File Upload</text>
+  <text x="561" y="281" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Photo Uploads</text>
+  <text x="561" y="293" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Type Validation</text>
+  <text x="561" y="305" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Max 5 Files</text>
+  <text x="561" y="317" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">5MB Per File</text>
+
+  <!-- ARROWS: Backend → Data/ML -->
+  <line x1="170" y1="338" x2="170" y2="374" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowRed)"/>
+  <rect x="128" y="350" width="44" height="16" rx="3" fill="#fff"/>
+  <text x="150" y="362" text-anchor="middle" fill="#ef4444" font-family="Arial, sans-serif" font-size="9" font-weight="bold">SQL</text>
+
+  <line x1="330" y1="338" x2="330" y2="374" stroke="#ec4899" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowPink)"/>
+  <rect x="295" y="350" width="52" height="16" rx="3" fill="#fff"/>
+  <text x="321" y="362" text-anchor="middle" fill="#ec4899" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Cache</text>
+
+  <line x1="490" y1="338" x2="536" y2="374" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowAmber)"/>
+  <rect x="480" y="349" width="46" height="16" rx="3" fill="#fff"/>
+  <text x="503" y="361" text-anchor="middle" fill="#d97706" font-family="Arial, sans-serif" font-size="9" font-weight="bold">HTTP</text>
+
+  <!-- ─────────── DATA & ML LAYER ─────────── -->
+  <text x="24" y="372" fill="#475569" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="2">DATA &amp; ML LAYER</text>
+  <line x1="24" y1="376" x2="620" y2="376" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- PostgreSQL -->
+  <rect x="60" y="382" width="185" height="114" rx="10" fill="url(#dbGrad)" stroke="#fca5a5" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="60" y="382" width="185" height="26" rx="10" fill="#dc2626"/>
+  <rect x="60" y="396" width="185" height="12" fill="#dc2626"/>
+  <text x="152" y="400" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="11" font-weight="bold">PostgreSQL  |  Port 5433</text>
+  <text x="152" y="422" text-anchor="middle" fill="#991b1b" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Primary Database</text>
+  <text x="152" y="437" text-anchor="middle" fill="#b91c1c" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Users · Trips · Locations</text>
+  <text x="152" y="451" text-anchor="middle" fill="#b91c1c" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Issues · Reports · Tokens</text>
+  <text x="152" y="465" text-anchor="middle" fill="#b91c1c" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Preferences · Telemetry</text>
+  <text x="152" y="489" text-anchor="middle" fill="#b91c1c" font-family="Arial, sans-serif" font-size="9" font-weight="bold">15 Tables</text>
+
+  <!-- Redis -->
+  <rect x="265" y="382" width="175" height="114" rx="10" fill="url(#redisGrad)" stroke="#f9a8d4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="265" y="382" width="175" height="26" rx="10" fill="#db2777"/>
+  <rect x="265" y="396" width="175" height="12" fill="#db2777"/>
+  <text x="352" y="400" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="11" font-weight="bold">Redis  |  Port 6379</text>
+  <text x="352" y="422" text-anchor="middle" fill="#9d174d" font-family="Arial, sans-serif" font-size="10" font-weight="bold">Prediction Cache</text>
+  <text x="352" y="437" text-anchor="middle" fill="#be185d" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Pollution → 15 min TTL</text>
+  <text x="352" y="451" text-anchor="middle" fill="#be185d" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Traffic → 5 min TTL</text>
+  <text x="352" y="465" text-anchor="middle" fill="#be185d" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Routes → 10 min TTL</text>
+  <text x="352" y="489" text-anchor="middle" fill="#be185d" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Reduces Repeated ML Calls</text>
+
+  <!-- ML Service -->
+  <rect x="458" y="382" width="172" height="114" rx="10" fill="url(#mlGrad)" stroke="#fcd34d" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="458" y="382" width="172" height="26" rx="10" fill="#b45309"/>
+  <rect x="458" y="396" width="172" height="12" fill="#b45309"/>
+  <text x="544" y="400" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="11" font-weight="bold">ML Service  |  Port 8000</text>
+  <rect x="464" y="414" width="78" height="74" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="503" y="428" text-anchor="middle" fill="#92400e" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Pollution Model</text>
+  <text x="503" y="441" text-anchor="middle" fill="#b45309" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">PM2.5, NO2, CO</text>
+  <text x="503" y="454" text-anchor="middle" fill="#b45309" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">O3, AQI</text>
+  <text x="503" y="467" text-anchor="middle" fill="#92400e" font-family="Arial, sans-serif" font-size="8" font-weight="bold">Random Forest</text>
+  <text x="503" y="480" text-anchor="middle" fill="#92400e" font-family="Arial, sans-serif" font-size="8" font-weight="bold">FastAPI + Python</text>
+  <rect x="548" y="414" width="76" height="74" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="586" y="428" text-anchor="middle" fill="#92400e" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Traffic Model</text>
+  <text x="586" y="441" text-anchor="middle" fill="#b45309" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Volume &amp; Speed</text>
+  <text x="586" y="454" text-anchor="middle" fill="#b45309" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Congestion Level</text>
+  <text x="586" y="467" text-anchor="middle" fill="#92400e" font-family="Arial, sans-serif" font-size="8" font-weight="bold">Gradient Boost</text>
+  <text x="586" y="480" text-anchor="middle" fill="#92400e" font-family="Arial, sans-serif" font-size="8" font-weight="bold">FastAPI + Python</text>
+
+  <!-- ─────────── LEGEND ─────────── -->
+  <rect x="636" y="44" width="183" height="480" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="636" y="44" width="183" height="28" rx="10" fill="#1e293b"/>
+  <rect x="636" y="60" width="183" height="12" fill="#1e293b"/>
+  <text x="727" y="63" text-anchor="middle" fill="#f1f5f9" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="1">LEGEND</text>
+
+  <rect x="648" y="81" width="13" height="13" rx="2" fill="#3b82f6"/>
+  <text x="668" y="92" fill="#1e293b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Web Dashboard</text>
+  <rect x="648" y="101" width="13" height="13" rx="2" fill="#8b5cf6"/>
+  <text x="668" y="112" fill="#1e293b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Mobile App</text>
+  <rect x="648" y="121" width="13" height="13" rx="2" fill="#059669"/>
+  <text x="668" y="132" fill="#1e293b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Backend API</text>
+  <rect x="648" y="141" width="13" height="13" rx="2" fill="#dc2626"/>
+  <text x="668" y="152" fill="#1e293b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">PostgreSQL</text>
+  <rect x="648" y="161" width="13" height="13" rx="2" fill="#db2777"/>
+  <text x="668" y="172" fill="#1e293b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Redis Cache</text>
+  <rect x="648" y="181" width="13" height="13" rx="2" fill="#d97706"/>
+  <text x="668" y="192" fill="#1e293b" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">ML Service</text>
+
+  <line x1="646" y1="202" x2="811" y2="202" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="727" y="217" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1">CONNECTIONS</text>
+  <line x1="648" y1="228" x2="692" y2="228" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="697" y="232" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">REST / HTTPS</text>
+  <line x1="648" y1="246" x2="692" y2="246" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="697" y="250" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Internal HTTP</text>
+
+  <line x1="646" y1="260" x2="811" y2="260" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="727" y="275" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1">DEPLOYMENT</text>
+  <rect x="648" y="282" width="150" height="17" rx="3" fill="#e0f2fe"/>
+  <text x="723" y="294" text-anchor="middle" fill="#0369a1" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">Docker + Docker Compose</text>
+  <text x="727" y="312" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">All services containerized</text>
+  <text x="727" y="327" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Auto migration on startup</text>
+  <text x="727" y="342" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Health checks enabled</text>
+
+  <line x1="646" y1="356" x2="811" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="727" y="371" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1">SECURITY</text>
+  <text x="727" y="388" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">JWT Authentication</text>
+  <text x="727" y="403" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Role-Based Access Control</text>
+  <text x="727" y="418" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Rate Limiting</text>
+  <text x="727" y="433" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">CORS Protection</text>
+  <text x="727" y="448" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">Encrypted Passwords</text>
+
+  <line x1="646" y1="460" x2="811" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="727" y="475" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1">PORT REFERENCE</text>
+  <text x="727" y="491" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">4000 — Backend API</text>
+  <text x="727" y="506" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">5433 — PostgreSQL</text>
+  <text x="727" y="521" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="9" font-weight="bold">6379 — Redis  |  8000 — ML</text>
+
+  <!-- Footer -->
+  <line x1="20" y1="515" x2="622" y2="515" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="320" y="525" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold">Urban Mobility &amp; Environmental Resilience Platform — Major Project, DSU  |  2026</text>
+</svg>
