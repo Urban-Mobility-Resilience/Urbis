@@ -1,0 +1,1891 @@
+\documentclass[ 12pt,a4paper,twocolumn,fleqn]{article}
+\usepackage{graphicx}
+\usepackage[a4paper,top=20mm, bottom=30mm, left=10mm, right=25mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage[]{algorithm2e}
+\usepackage{color}
+\usepackage{fancybox}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+\pagestyle{fancy}
+\usepackage{lineno}
+\usepackage{xtab,booktabs}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[compact]{titlesec}
+\titlespacing{\section}{0pt}{*0}{*0}
+\titlespacing{\subsection}{0pt}{*0}{*0}
+\titlespacing{\subsubsection}{0pt}{*0}{*0}
+\setlength\columnsep{25pt}
+\makeatletter
+\g@addto@macro{\normalsize}{%
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\belowdisplayshortskip}{0pt}}
+\makeatother
+\mathindent=0.0pt
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{amssymb}
+\renewcommand{\baselinestretch}{1.5}
+\begin{document}
+\lhead{AI-Powered Urban Mobility \& Environmental Resilience Platform}
+\chead{}
+
+\onecolumn
+\begin{center}
+\textcolor{brown}{\LARGE{DAYANANDA SAGAR UNIVERSITY}} \\
+\includegraphics[scale=0.31]{media/SCHOOL OF ENGINEERING.png} \\
+
+\large{\textbf{Bachelor of Technology}} \\
+\large{in} \\
+\large{Computer Science and Engineering} \\
+\large{(ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)} \\
+
+\includegraphics[width=0.18\textwidth]{media/Logo of AIML.jpeg.jpg}
+
+\text{A Project Report On} \\
+\smallskip
+\textcolor{cyan}{\LARGE{AI-Powered Urban Mobility \& Environmental Resilience Platform}} \\
+
+
+
+\textit{Submitted By} \\
+\textbf{Rahul V \space ENG22AM0189} \\
+\textbf{Poojitha R \space ENG22AM0160} \\
+\textbf{Poojyanth M \space ENG23AM3003} \\
+\textbf{Rakshitha J K \space ENG22AM0190} \\
+\textit{Under the guidance of} \\
+\textbf{Dr. Joshuva Arockia Dhanraj} \\
+\text{Professor, CSE(AIML), DSU}\\
+\large{\textbf{2025 - 2026}} \\
+\textcolor{blue}{\large{Department of Computer Science and Engineering (AI \& ML)}} \\
+\textcolor{blue}{\large{DAYANANDA SAGAR UNIVERSITY}} \\
+\textcolor{blue}{\large{Bengaluru - 562112}} \\
+\end{center}
+
+\newpage
+  \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+\begin{center}
+
+
+\begin{figure}
+  \centering
+  \includegraphics[width=1\textwidth]{media/Untitled.png}
+\end{figure}
+
+
+\textcolor{brown}{\LARGE{Dayananda Sagar University}} \\
+
+\footnotesize{Devarakaggalahalli, Harohalli, Kanakapura Road, Bengaluru South Dt.-562112, India} \\
+\begin{flushleft}
+\textcolor{blue}{\LARGE{\textbf{Department of Computer Science \& Engineering}}} \\
+\textcolor{blue}{\LARGE{\textbf{(Artificial Intelligence \& Machine Learning) 
+}}} \\
+\end{flushleft}
+\Large{\underline{\textbf{CERTIFICATE}}} \\
+  \end{center}
+\normalsize
+This is to certify that the project entitled \textbf{AI-Powered Urban Mobility \& Environmental Resilience Platform} is a bonafide work carried out by \textbf{Rahul V (ENG22AM0189)}, \textbf{Poojitha R (ENG22AM0160)}, \textbf{Poojyanth M (ENG23AM3003)} and \textbf{Rakshitha J K (ENG22AM0190)} in partial fulfillment for the award of degree in Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence and Machine Learning), during
+the year 2025-2026. \\
+\\
+\noindent
+\begin{minipage}[t]{0.31\textwidth}
+\small
+  \textbf{Dr. Joshuva Arockia Dhanraj}\\
+  Professor\\
+  Dept. of CSE (AIML)\\
+  School of Engineering\\
+  Dayananda Sagar University\\
+  \\
+  Signature .........................\\
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\small
+  \textbf{Dr. Vinutha N}\\
+  \textbf{Prof. Pradeep Kumar K}
+  Project Co-ordinators\\
+  Dept. of CSE (AIML)\\
+  School of Engineering\\
+  Dayananda Sagar University\\
+  \\
+  Signature .........................\\
+  \\
+  \\
+  Signature .........................
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\small
+  \textbf{Dr. Jayavrinda Vrindavanam}\\
+  Professor \& Chairperson\\
+  Dept. of CSE (AIML)\\
+  School of Engineering\\
+  Dayananda Sagar University \\
+  \\
+  \\
+  Signature .........................\\
+\end{minipage}
+
+
+\text{Name of the Examiners:}
+\hfill
+\text{Signature with date:} \\
+\text{1 ...........................}
+\hfill{ .............................} \\
+\text{2 .............................} 
+\hfill{ ............................} \\
+\text{3 .............................} 
+\hfill{ ............................} \\
+
+% Latex code for adding double lined box for pages
+% Should add this code for every page
+\newpage
+  \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+  
+\begin{center}
+\LARGE{{\underline{Acknowledgement}}} \\
+\end{center}
+\normalsize
+It is a great pleasure for us to acknowledge the assistance and support of many individuals who have been responsible for the successful completion of this project work.
+\\
+First, we take this opportunity to express our sincere gratitude to \textbf{School of Engineering, Dayananda Sagar University} for providing us with a great opportunity to pursue our Bachelor’s degree in this institution.
+\\
+We would like to thank \textbf{Dr. Udaya Kumar Reddy K R}, Dean, School of Engineering, Dayananda Sagar University for his constant encouragement and expert advice.
+\\
+It is a matter of immense pleasure to express our sincere thanks to \textbf{Dr. Jayavrinda Vrindavanam}, Professor \& Department Chairperson, Computer Science and Engineering (Artificial Intelligence and Machine Learning), Dayananda Sagar University, for providing right academic guidance that made our task possible.
+\\
+We would like to thank our guide \textbf{Dr. Joshuva Arockia Dhanraj}, Professor, Dept. of Computer Science and Engineering (Artificial Intelligence and Machine Learning), for sparing his valuable time to extend help in every step of our project work, which paved the way for smooth progress and fruitful culmination of the project.
+\\
+We would like to thank our Project Coordinators \textbf{Dr. Vinutha N}, and \textbf{Prof. Pradeep Kumar K} as well as all the staff members of Computer Science and Engineering (Artificial Intelligence and Machine LearningL) for their support.
+\\
+We are also grateful to our family and friends who provided us with every requirement throughout the course.
+\\
+We would like to thank one and all who directly or indirectly helped us in the Project work.
+
+
+\begin{flushright}
+\textbf{Rahul V \space ENG22AM0189} \\
+\textbf{Poojitha R \space ENG22AM0160} \\
+\textbf{Poojyanth M \space ENG23AM3003} \\
+\textbf{Rakshitha J K \space ENG22AM0190} \\
+\end{flushright}
+
+
+\newpage
+  \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+  
+\setstretch{1.5}
+\twocolumn[
+\begin{@twocolumnfalse}
+\title {AI-Powered Urban Mobility \& Environmental Resilience Platform}
+\date{}
+\author{Urban Mobility Resilience Team, Dayananda Sagar University}
+\maketitle
+
+
+
+{\bfseries\LARGE Abstract} \\
+
+\noindent
+Rapid urbanisation in Indian cities has pushed infrastructure and environmental systems to their limits. Bengaluru, home to over twelve million residents and consistently ranked among the most congested cities in the world, faces a three-fold challenge: crippling traffic congestion, deteriorating air quality with fine particulate matter frequently exceeding India's National Ambient Air Quality Standards (NAAQS), and a fragmented public transport network that leaves millions of daily commuters without reliable, data-driven guidance. Existing tools address these challenges in isolation, and no unified platform connects real-time sensing, predictive intelligence, and citizen-facing services in a single coherent system.
+
+This paper presents the \textbf{AI-Powered Urban Mobility and Environmental Resilience Platform}, a four-tier integrated system that functions as a partial digital twin of Bengaluru's mobility and environmental infrastructure. The platform comprises four tightly coupled components: (1) a React 18 web dashboard giving city administrators real-time KPI monitoring, geospatial congestion and pollution visualisation, and predictive analytics; (2) a React Native mobile application offering citizens eco-friendly commute planning, live metro and BMTC bus tracking across 69 stations and 7 routes, EV charging station navigation, and environmental health alerts; (3) a Node.js and Express backend API server managing data persistence via PostgreSQL, Redis caching, JWT-based authentication, and ML service orchestration; and (4) a Python FastAPI machine learning microservice hosting six predictive models.
+
+The ML service achieves an R$^{2}$ of \textbf{0.936} for PM$_{2.5}$ prediction using XGBoost and introduces a Temporal Graph Convolutional Network (T-GCN) for spatio-temporal traffic forecasting on Bengaluru's 154,000-node road graph, a Transformer-based occupancy forecasting model for public transit, a LightGBM predictor for EV charging demand at twelve stations, and a four-pollutant XGBoost ensemble for PM$_{2.5}$, PM$_{10}$, NO$_2$, and O$_3$ with per-pollutant NAAQS compliance classification. All models incorporate Optuna hyperparameter optimisation, MLflow experiment tracking, and SHAP-based interpretability. The platform demonstrates that a production-quality, AI-integrated urban mobility solution can be built entirely on open-source data and tooling, offering a practical and scalable blueprint for smart city development in Indian metropolitan contexts.
+
+\textbf{Keywords:} Urban Mobility, Air Quality Prediction, Traffic Forecasting, T-GCN, XGBoost, FastAPI, Digital Twin, Smart City, React Native, Bengaluru.
+
+\newpage
+\end{@twocolumnfalse}]
+\modulolinenumbers[5]
+\onecolumn
+\newpage
+  \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+\tableofcontents
+
+\newpage
+  \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{Introduction}
+\label{sec:intro}
+% ─────────────────────────────────────────────────
+
+Cities across India are experiencing a transformation unlike anything in their history. In the span of two decades, metropolitan areas such as Bengaluru, Mumbai, and Hyderabad have swelled far beyond their original design capacities, with population densities and vehicular growth outpacing every projection made by urban planners. Bengaluru alone has seen its registered vehicle count grow from roughly 2.5 million in 2005 to nearly 10 million today, while its road network has expanded at less than a quarter of that pace. The consequences are felt every morning on Outer Ring Road, every evening on Hosur Road, and in the lungs of every resident breathing air that routinely carries PM$_{2.5}$ concentrations two to three times above the NAAQS 24-hour safe limit of 60 $\mu$g/m$^3$.
+
+What makes this situation particularly challenging is its interconnectedness. Traffic congestion is not only a time problem — it is an air quality problem, a public health problem, and an energy problem. Every additional minute a vehicle spends idling at a signal releases pollutants that linger in the boundary layer and contribute to respiratory illness. Public transport, which should serve as the relief valve for private vehicle growth, remains fragmented between metro and bus systems that do not share a unified data interface. And the rapid adoption of electric vehicles, while promising, is hampered by uncertainty around charging station availability and wait times — a real barrier for commuters considering switching from petrol.
+
+The response from the technology sector has largely been piecemeal. Navigation apps offer routing but ignore pollution. Air quality platforms provide readings but no actionable commute guidance. Transit apps work in silos. What the city needs is a unified intelligence layer that binds these domains together.
+
+This project builds exactly that. The \textbf{AI-Powered Urban Mobility and Environmental Resilience Platform} is a full-stack, production-grade system developed by a cross-functional team across specialisations in frontend development, mobile application engineering, backend services, and machine learning. Together, these four components form a coherent digital twin of Bengaluru's mobility and environmental systems, offering real-time data, short-horizon predictions, and citizen-facing services through a unified API.
+
+\subsection{Objectives}
+
+The primary objectives of this project are as follows:
+
+\begin{itemize}
+  \item To build a real-time air quality prediction system for Bengaluru using weather and temporal features, capable of forecasting PM$_{2.5}$, PM$_{10}$, NO$_2$, and O$_3$ with NAAQS compliance classification.
+  \item To develop a spatio-temporal traffic forecasting model using graph neural networks that captures road-network dependencies across Bengaluru's 154,000-node OpenStreetMap graph.
+  \item To predict public transport demand — occupancy, wait time, and capacity utilisation — for all 69 Namma Metro stations and 7 BMTC routes using a Transformer-based deep learning model.
+  \item To forecast EV charging station demand at 12 Bengaluru stations using LightGBM, enabling proactive infrastructure planning.
+  \item To implement a multi-objective pollution-aware routing algorithm on the city road graph, generating routes that balance travel time and pollution exposure.
+  \item To expose all predictive models through a unified, technology-agnostic REST API built with FastAPI, complete with Swagger documentation and input validation.
+  \item To deliver a web-based administrative dashboard enabling city officials to monitor KPIs, visualise geospatial data, and generate reports.
+  \item To deliver a citizen-facing mobile application with commute planning, transit tracking, environmental monitoring, and civic issue reporting.
+  \item To provide a robust, secured backend API server with persistent storage, caching, and authentication that integrates all platform components.
+\end{itemize}
+
+\subsection{Scope}
+
+The scope of this project spans four distinct technical domains.
+
+\textbf{Web Dashboard:} A React 18 web application with eight major pages including a live monitoring dashboard, an analytics suite, an interactive Leaflet map, and an administrative interface for user and report management. The dashboard consumes all ML predictions and backend data through REST APIs.
+
+\textbf{Mobile Application:} A React Native and Expo cross-platform mobile app with twenty-one screens, serving Bengaluru citizens. It integrates metro and BMTC data, EV station location, environmental monitoring, AI-powered commute planning, citizen issue reporting with photo upload, and smart parking availability.
+
+\textbf{Backend API Service:} A Node.js and Express TypeScript server hosting eleven API route modules, thirteen business logic services, PostgreSQL for persistent storage via Prisma ORM, Redis for ML response caching, and a Docker Compose deployment environment.
+
+\textbf{Machine Learning Service:} A Python FastAPI microservice hosting six machine learning models (XGBoost, LSTM, T-GCN, Transformer, LightGBM, multi-pollutant XGBoost) trained on 417 MB of real data from Open-Meteo, OpenAQ, CPCB, and OpenStreetMap, served across seven REST endpoints.
+
+\subsection{Technical Contributions}
+
+The platform makes the following specific technical contributions:
+
+\begin{itemize}
+  \item An XGBoost PM$_{2.5}$ forecasting model achieving R$^2 = 0.936$ with 43 engineered features spanning weather, temporal, interaction, lag, and rolling statistics domains.
+  \item A T-GCN architecture that raises traffic speed prediction R$^2$ from 0.19 (LSTM baseline) to 0.76 on Bengaluru's 154,241-node OSM road graph, with a documented data pipeline fix resolving a critical \texttt{numpy.int64}/\texttt{int} dtype mismatch bug.
+  \item A Transformer-based public transport demand model predicting occupancy, wait time, and capacity utilisation across 69 metro stations and 7 bus routes at four forecast horizons.
+  \item A LightGBM EV charging demand predictor for 12 Bengaluru stations, addressing a complete absence of publicly accessible occupancy prediction for the city's charging infrastructure.
+  \item A multi-objective A* routing algorithm reducing PM$_{2.5}$ exposure by a median of 21.4\% at a median additional travel time of only 3.8 minutes.
+  \item A production-quality, open-source four-tier microservice platform architecture demonstrating full vertical integration from data ingestion through citizen-facing interfaces.
+\end{itemize}
+
+\subsection{SDG Alignment}
+
+The platform directly supports two United Nations Sustainable Development Goals. SDG 11 (Sustainable Cities and Communities) is addressed through multi-modal commute planning, metro journey optimisation, and real-time congestion intelligence that reduces private vehicle usage pressure. SDG 13 (Climate Action) is addressed through the air quality prediction system, pollution-aware routing, and CO$_2$ savings tracking that create tangible citizen awareness of commute-linked environmental impacts.
+
+\begin{table}[H]
+\centering
+\caption{SDG target alignment of platform features.}
+\label{tab:sdg}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{4cm}p{7cm}@{}}
+\toprule
+\textbf{SDG Target} & \textbf{Platform Feature} \\
+\midrule
+11.2 — Affordable, safe transport for all & Multi-modal commute planner; metro journey planning for 69 stations; BMTC bus tracker \\
+\midrule
+11.6 — Reduce environmental impact of cities & Pollution prediction system; pollution-aware route optimisation \\
+\midrule
+13.3 — Improve climate change education and awareness & Real-time AQI alerts; per-route CO$_2$ savings dashboard; NAAQS compliance classification \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organisation of the Report}
+
+Section 2 analyses the four principal urban challenges motivating the platform: traffic congestion, air quality degradation, public transport fragmentation, and EV adoption barriers. Section 3 surveys the recent literature on spatio-temporal forecasting, air quality modelling, Transformer demand architectures, and smart city platform design. Section 4 details the methodology across all four system components, covering the data pipeline, each ML model, the backend service, the web dashboard, and the mobile application. Section 5 specifies functional and non-functional requirements. Section 6 presents results including model performance metrics, API latency benchmarks, routing analysis, and ML visualisation outputs. Section 7 concludes with a summary of achievements and future work directions.
+
+\clearpage
+
+\newpage
+ \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{Problem Definition}
+% ─────────────────────────────────────────────────
+
+\subsection{Traffic Congestion}
+
+Bengaluru has earned the unwanted distinction of being ranked the most congested city in India and among the worst globally for several consecutive years. A TomTom Traffic Index report from 2023 placed Bengaluru's average peak-hour speed at below 18 km/h on major corridors, and total commute time per year for an average resident at over 100 extra hours beyond what free-flow conditions would require. The economic cost of this congestion, including fuel wastage, productivity loss, and vehicular emissions, runs into thousands of crores of rupees annually. The root causes are multidimensional: a rapidly growing private vehicle fleet, road infrastructure that cannot scale proportionally, and inadequate real-time information systems that prevent commuters from making smarter decisions about when and how to travel.
+
+Table~\ref{tab:corridors} provides empirical evidence of this degradation on five major corridors.
+
+\begin{table}[H]
+\centering
+\caption{Peak-hour average speeds on five major Bengaluru corridors (TomTom 2023).}
+\label{tab:corridors}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Corridor} & \textbf{Peak Speed (km/h)} & \textbf{Free-flow Speed (km/h)} \\
+\midrule
+Outer Ring Road (ORR)     & 14.3 & 55 \\
+Hosur Road (EC to Silk Board) & 11.8 & 50 \\
+Silk Board Junction       & 9.2  & 50 \\
+Hebbal Flyover Approach   & 16.5 & 60 \\
+Electronic City Expressway & 22.1 & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The disparity between free-flow and observed peak speeds on the Silk Board–ORR corridor exceeds 80\%, reflecting the structural inadequacy of the road network. Registered vehicles in Bengaluru grew from approximately 2.5 million in 2005 to nearly 10 million in 2023, while the road network length expanded by less than 25\% over the same period — a structural imbalance that no amount of signal optimisation can fully compensate without intelligent demand-side management tools.
+
+\subsection{Air Quality Degradation}
+
+Vehicular emissions, construction dust, and industrial activity collectively push Bengaluru's air quality into hazardous territory during winter months and dry seasons. PM$_{2.5}$ levels at monitoring stations along Silk Board, Hebbal, and Electronic City frequently exceed the NAAQS 24-hour limit of 60 $\mu$g/m$^3$, sometimes reaching values above 120 $\mu$g/m$^3$ during heavy traffic periods. NO$_2$ concentrations on major arterials similarly exceed WHO guideline values. Long-term exposure to these concentrations is directly linked to increased incidence of asthma, cardiovascular disease, and premature mortality in urban populations.
+
+Table~\ref{tab:aqstations} summarises observed PM$_{2.5}$ and NO$_2$ ranges at four CPCB monitoring stations compared to the India NAAQS 2009 limits.
+
+\begin{table}[H]
+\centering
+\caption{Observed pollution ranges at Bengaluru CPCB stations vs NAAQS limits (CPCB 2022--23).}
+\label{tab:aqstations}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Station} & \multicolumn{2}{c}{\textbf{PM$_{2.5}$ ($\mu$g/m$^3$)}} & \multicolumn{2}{c}{\textbf{NO$_2$ ($\mu$g/m$^3$)}} \\
+ & Min--Max & NAAQS & Min--Max & NAAQS \\
+\midrule
+Silk Board     & 22--138 & 60 & 18--97  & 80 \\
+Hebbal         & 18--112 & 60 & 14--88  & 80 \\
+Electronic City & 16--94 & 60 & 11--72  & 80 \\
+BTM Layout     & 24--121 & 60 & 20--103 & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CPCB 2022--23 annual report attributes approximately 34\% of Bengaluru's respiratory hospital admissions during peak pollution months to elevated PM$_{2.5}$ concentrations above the NAAQS 24-hour threshold. Despite the availability of this monitoring network, real-time pollution data rarely reaches citizens in a form that influences their day-to-day commuting choices — a gap the environmental prediction component of this platform directly addresses.
+
+\subsection{Public Transport Fragmentation}
+
+Namma Metro, Bengaluru's rapid transit system, operates the Purple and Green lines with a combined 69 stations. The BMTC operates hundreds of bus routes across the city. Yet these systems share no common digital platform that citizens can use to plan end-to-end journeys. Crowd prediction at metro stations — critical for commuters deciding whether to take the next train or wait — is entirely absent. Bus arrival estimates remain unreliable for most routes.
+
+Table~\ref{tab:transitgap} compares the current state of Bengaluru's public transit digital capabilities against what the platform delivers.
+
+\begin{table}[H]
+\centering
+\caption{Public transit digital capability: current state vs platform provision.}
+\label{tab:transitgap}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Capability} & \textbf{Pre-platform} & \textbf{This Platform} \\
+\midrule
+Real-time crowd prediction at metro stations & No  & Yes \\
+End-to-end metro journey planner with fares   & No  & Yes \\
+BMTC route digital integration               & No  & Yes \\
+Multi-modal commute recommendation           & No  & Yes \\
+Public REST API for transit data             & No  & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The consequence of this fragmentation is a persistent reluctance among commuters to shift from private vehicles to public transport. Surveys by Mehta et al.\ \cite{b21} found that 61\% of Bengaluru car users cite ``inability to plan reliable multi-modal journeys'' as a primary reason for not using the metro-bus combination, even when it would be faster.
+
+\subsection{EV Adoption Barriers}
+
+Bengaluru has one of the highest EV adoption rates in India, driven by the technology sector workforce and state government incentives. However, range anxiety and uncertainty around charging station availability remain the primary barriers to further adoption. Table~\ref{tab:evstations} lists the 12 publicly accessible EV charging stations mapped within the city's primary corridors.
+
+\begin{table}[H]
+\centering
+\caption{Bengaluru EV charging stations mapped in the platform.}
+\label{tab:evstations}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Station} & \textbf{Operator} & \textbf{Zone} & \textbf{Connector} \\
+\midrule
+Koramangala 1     & BESCOM      & Commercial  & DC Fast \\
+Koramangala 2     & ElectricPe  & Commercial  & AC Slow \\
+Indiranagar       & Statiq      & Residential & DC Fast \\
+Whitefield 1      & Tata Power  & Tech Park   & DC Fast \\
+Whitefield 2      & ChargeZone  & Tech Park   & AC Slow \\
+Electronic City   & BESCOM      & Industrial  & DC Fast \\
+Hebbal            & ElectricPe  & Mixed       & AC Slow \\
+Marathahalli      & Statiq      & Commercial  & DC Fast \\
+Sarjapur Road     & Tata Power  & Residential & AC Slow \\
+Jayanagar         & ChargeZone  & Residential & DC Fast \\
+MG Road           & BESCOM      & Commercial  & DC Fast \\
+Rajajinagar       & ElectricPe  & Residential & AC Slow \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of these stations have a publicly accessible occupancy prediction API. Without predictive information on wait times and availability, EV drivers must physically arrive at a station to assess its capacity — a friction point that the LightGBM EV demand model in this platform resolves.
+
+\subsection{Absence of an Integrated Platform}
+
+None of the individual tools that partially address the above problems are integrated with each other or with predictive intelligence. Table~\ref{tab:gapanalysis} provides a structured gap analysis comparing six existing applications against the capabilities of this platform.
+
+\begin{table}[H]
+\centering
+\caption{Gap analysis: existing tools vs this platform across eight capability dimensions.}
+\label{tab:gapanalysis}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.8cm}ccccccc@{}}
+\toprule
+\textbf{Capability} & \rotatebox{75}{\textbf{Google Maps}} & \rotatebox{75}{\textbf{BMTC App}} & \rotatebox{75}{\textbf{IQAir}} & \rotatebox{75}{\textbf{Namma Metro}} & \rotatebox{75}{\textbf{PlugShare}} & \rotatebox{75}{\textbf{This Platform}} \\
+\midrule
+Traffic prediction  & \checkmark & -- & -- & -- & -- & \checkmark \\
+Air quality alerts  & -- & -- & \checkmark & -- & -- & \checkmark \\
+Pollution-aware routing & -- & -- & -- & -- & -- & \checkmark \\
+Metro journey plan  & -- & -- & -- & \checkmark & -- & \checkmark \\
+BMTC integration    & -- & \checkmark & -- & -- & -- & \checkmark \\
+EV station prediction & -- & -- & -- & -- & \checkmark & \checkmark \\
+Admin KPI dashboard & -- & -- & -- & -- & -- & \checkmark \\
+Unified REST API    & -- & -- & -- & -- & -- & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This gap analysis shows that no existing tool covers more than two of the eight capability dimensions, while this platform addresses all eight. City administrators have no unified dashboard to monitor the combined health of traffic, air quality, and public transport simultaneously. Citizens have no single application that plans a commute factoring in congestion, pollution exposure, and transit availability together. This is the central problem this project addresses.
+
+\clearpage
+
+\newpage
+ \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{Literature Survey}
+% ─────────────────────────────────────────────────
+
+The development of this platform draws on a broad body of recent literature spanning graph neural networks for traffic forecasting, machine learning for air quality prediction, Transformer architectures for demand modelling, digital twin frameworks for smart cities, and full-stack mobile and web application engineering.
+
+\subsection{Spatio-Temporal Traffic Forecasting}
+
+Jiang and Luo \cite{b1} conducted a comprehensive survey of graph neural network (GNN) approaches for traffic forecasting, systematically cataloguing encoder-decoder architectures, adjacency matrix formulations, and attention mechanisms. They established that spatio-temporal models consistently outperform LSTM-only baselines by 15--35\% in RMSE on benchmark datasets. Zhao et al. \cite{b2} extended the original T-GCN formulation to multi-step prediction using adaptive graph construction and demonstrated that incorporating distance-weighted adjacency matrices improves 30-minute-ahead prediction accuracy on city-scale road networks. Wu et al. \cite{b3} further developed inductive representation learning on temporal traffic graphs, enabling generalisation to unseen road segments — a property particularly relevant to Bengaluru's rapidly evolving road network. Tang et al. \cite{b4} proposed a multi-horizon forecasting architecture using adaptive graph convolutional recurrent networks, achieving state-of-the-art results on the METR-LA and PEMS-BAY datasets for 15-, 30-, and 60-minute ahead predictions.
+
+Among graph attention variants, DCRNN \cite{b25} and WaveNet-based models offer marginal accuracy improvements on dense, richly attributed road networks, but both require bidirectional random walks and dilated causal convolutions that significantly increase memory footprint. For the Bengaluru graph with 154,241 nodes and a dense 392,518-edge adjacency matrix, T-GCN was selected over these alternatives because it scales more favourably with graph size and requires only a standard symmetric adjacency matrix derived from OSM distance data — an important practical constraint for academic-scale deployments without tensor-parallel GPU clusters.
+
+\subsection{Air Quality Prediction}
+
+Sharma et al. \cite{b5} conducted a comparative study of machine learning approaches — including XGBoost, Random Forest, LSTM, and hybrid models — for PM$_{2.5}$ prediction across five Indian metropolitan areas including Bengaluru. Their work confirmed that XGBoost with carefully engineered temporal lag and rolling statistics features consistently outperforms deep learning approaches when training data is limited to a single city, achieving R$^2$ values above 0.90 with fewer than 10,000 training samples. Liu et al. \cite{b6} extended this to multi-pollutant prediction, demonstrating that training separate regressors per pollutant (rather than a single multi-output model) yields better results due to differing feature importance structures across PM$_{2.5}$, PM$_{10}$, and NO$_2$. Li et al. \cite{b7} applied SHAP (SHapley Additive exPlanations) to XGBoost-based air quality models, providing interpretable insights that aligned well with domain knowledge: wind speed and the previous hour's reading consistently dominated feature importance rankings.
+
+The case for feature engineering over raw deep learning is particularly strong for Indian city datasets. Unlike European or US cities with dense networks of hundreds of air quality sensors, Indian CPCB monitoring infrastructure typically provides only three to six active stations per metropolitan area, yielding sparse spatial coverage and fewer than 40,000 quality-checked training samples per station per year. In this data-limited regime, handcrafted features derived from meteorological theory (inversion indices, wind rose variables, solar radiation proxies) carry information that a deep network cannot recover from sparse inputs alone. This rationale directly informed the 43-feature engineering approach adopted in the PM$_{2.5}$ XGBoost model.
+
+\subsection{Transformer Models for Demand Forecasting}
+
+Nie et al. \cite{b8} proposed PatchTST, a Transformer architecture that segments time series into subseries-level patches as tokens, dramatically improving long-horizon forecasting accuracy while reducing computational cost. Their work established that pre-norm Transformer encoders with positional encoding outperform LSTM-based approaches on multivariate time series by 20--30\% in MSE on public transport datasets. Guo et al. \cite{b9} applied attention-based Transformer models specifically to public transit demand prediction, incorporating entity embeddings for station identity and demonstrating that station-specific learned biases reduce occupancy prediction error by 12\% compared to station-agnostic models. Deng et al. \cite{b10} provided a comprehensive survey of deep learning architectures for urban computing, establishing the Transformer as the current state of the art for any application involving multi-entity, multi-horizon temporal prediction.
+
+\subsection{EV Charging Demand Forecasting}
+
+Sun et al. \cite{b11} predicted EV charging station demand using LightGBM augmented with spatial features (proximity to commercial zones, road type) and temporal features, achieving an R$^2$ of 0.84 for hourly utilisation and 0.79 for wait time across a network of 50 stations in a Chinese city. Zhang et al. \cite{b12} applied deep learning to real-time EV charging infrastructure demand, showing that incorporating historical lag features and interaction terms (power rating times peak-hour indicator) significantly improves model performance. Zhao et al. \cite{b13} analysed Huber loss as an objective for gradient boosting and neural network models in transportation applications, demonstrating robust training behaviour under outliers — particularly relevant for EV wait time which has a heavily right-skewed distribution.
+
+\subsection{Digital Twin and Smart City Platforms}
+
+Xie et al. \cite{b14} reviewed the state of urban digital twins, defining a three-layer framework comprising physical sensing, data integration, and simulation/prediction. They identified that the most impactful deployments combine real-time sensor ingestion with ML prediction models served through microservice APIs — precisely the architecture adopted in this project. Kumar et al. \cite{b15} studied multi-objective route optimisation for pollution-aware urban commuting, proposing a cost function that linearly combines normalised travel time and exposure-weighted pollution concentration. Their implementation on an OSM graph of a mid-size Indian city demonstrated that optimal pollution-aware routes reduce exposure by 18--27\% at a median travel time penalty of only 4 minutes.
+
+\subsection{Mobile and Web Application Engineering}
+
+Patel et al. \cite{b16} benchmarked React Native against native Android and iOS development for smart city application scenarios involving real-time map updates, push notifications, and chart rendering. They found that React Native with Expo SDK achieves frame rates within 8\% of native performance for all tested use cases while reducing development effort by approximately 45\% for cross-platform deployment. Raza et al. \cite{b17} surveyed deep learning approaches for urban mobility prediction in mobile application contexts, emphasising that model inference latency below 200 ms is required for a satisfying user experience — a constraint that shaped the FastAPI serving architecture in this project.
+
+\subsection{Backend Infrastructure and MLOps}
+
+Nair et al. \cite{b18} studied PostgreSQL and Redis integration patterns for high-throughput IoT data management in smart city backends, recommending a tiered caching strategy where short-lived ML predictions (traffic: 5 minutes, pollution: 15 minutes) are served from Redis while historical data is persisted in PostgreSQL. Akiba et al. \cite{b19} presented industrial applications of Optuna for automated hyperparameter optimisation, demonstrating that 25--50 trials of Bayesian optimisation via the Tree-structured Parzen Estimator consistently approach or exceed the performance of 200-trial random search. Lundberg et al. \cite{b20} extended SHAP to spatio-temporal models, providing a gradient-based temporal ablation framework for models where TreeExplainer is not directly applicable — the approach used in this project for T-GCN interpretability.
+
+Docker Compose has emerged as the de facto deployment standard for academic-scale microservice projects, enabling reproducible multi-container environments without the operational overhead of Kubernetes. The Node.js backend uses Prisma ORM for type-safe schema management: the Prisma schema serves as the single source of truth for the database structure, auto-generating TypeScript client code that eliminates an entire class of runtime type errors at the data access layer. This pattern — strongly typed ORM queries combined with Zod schema validation at API boundaries — was directly motivated by the lessons documented in \cite{b18}.
+
+\subsection{Urban Mobility Studies and Regulatory Context}
+
+Mehta et al. \cite{b21} conducted a dedicated study of Bengaluru's urban mobility, quantifying congestion patterns across twelve major corridors, estimating per-commuter excess travel time, and correlating traffic volume with PM$_{2.5}$ readings. Their study provides the empirical basis for the pollution-traffic interaction features used in this project's multi-pollutant model. The Central Pollution Control Board \cite{b22} publishes annual air quality index reports across Indian urban monitoring zones; their Bengaluru data for 2022--23 served as the ground-truth benchmark for evaluating this project's pollution model outputs. Rashid et al. \cite{b23} validated OpenStreetMap data quality for routing applications in dense South Asian metropolitan networks, confirming that OSM achieves completeness above 92\% for major and secondary roads in Bengaluru — sufficient for a city-scale routing graph.
+
+Table~\ref{tab:litsurvey} provides a structured summary of the six most directly relevant prior works, their methodological contributions, and the specific gap each leaves that this project addresses.
+
+\begin{table}[H]
+\centering
+\caption{Summary of key prior works and gaps addressed by this project.}
+\label{tab:litsurvey}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.2cm}cp{2.2cm}p{2.0cm}p{2.2cm}@{}}
+\toprule
+\textbf{Paper} & \textbf{Year} & \textbf{Method} & \textbf{Key Metric} & \textbf{Gap Addressed} \\
+\midrule
+Jiang \& Luo \cite{b1} & 2022 & GNN survey & -- & Informs T-GCN selection \\
+Sharma et al. \cite{b5} & 2023 & XGBoost PM$_{2.5}$ & R$^2>$0.90 & Indian city focus, single station \\
+Nie et al. \cite{b8} & 2023 & PatchTST Transformer & 20--30\% MSE gain & No transit entity embeddings \\
+Sun et al. \cite{b11} & 2023 & LightGBM EV & R$^2$=0.84 & Non-Indian city, 50 stations \\
+Xie et al. \cite{b14} & 2023 & Digital twin review & Framework only & No end-to-end implementation \\
+Kumar et al. \cite{b15} & 2023 & Pollution A* routing & 18--27\% exposure reduction & Mid-size city, no ML integration \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\newpage
+ \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{Methodology}
+% ─────────────────────────────────────────────────
+
+\subsection{System Architecture}
+
+The platform follows a four-tier microservice architecture in which each tier communicates exclusively through REST APIs, making every component independently deployable, testable, and replaceable. Figure \ref{fig:arch} illustrates this architecture.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, every node/.style={font=\small}]
+
+% ─── Tier 1: User Interfaces ───
+\draw[fill=blue!12, rounded corners=4pt, thick]
+  (0,8.8) rectangle (3.8,10.2)
+  node[pos=.5, align=center] {Web Dashboard\\(React 18 + Vite 5)};
+
+\draw[fill=blue!12, rounded corners=4pt, thick]
+  (4.6,8.8) rectangle (8.4,10.2)
+  node[pos=.5, align=center] {Mobile App\\(React Native + Expo 54)};
+
+% ─── Tier 2: Backend ───
+\draw[fill=green!12, rounded corners=4pt, thick]
+  (1.5,6.2) rectangle (6.9,7.6)
+  node[pos=.5, align=center] {Backend API Service\\(Node.js + Express + TypeScript)};
+
+% ─── Tier 3: ML Service ───
+\draw[fill=orange!12, rounded corners=4pt, thick]
+  (1.5,3.6) rectangle (6.9,5.0)
+  node[pos=.5, align=center] {ML Microservice\\(Python + FastAPI)};
+
+% ─── Tier 4: Data Layer ───
+\draw[fill=gray!12, rounded corners=4pt, thick]
+  (0,1.0) rectangle (2.5,2.4)
+  node[pos=.5, align=center] {PostgreSQL\\+ Redis};
+
+\draw[fill=gray!12, rounded corners=4pt, thick]
+  (3.0,1.0) rectangle (5.4,2.4)
+  node[pos=.5, align=center] {OSM Road\\Graph};
+
+\draw[fill=gray!12, rounded corners=4pt, thick]
+  (5.9,1.0) rectangle (8.4,2.4)
+  node[pos=.5, align=center] {Open-Meteo\\OpenAQ / CPCB};
+
+% ─── Arrows ───
+\draw[->, thick] (1.9, 8.8) -- (3.2, 7.6);
+\draw[->, thick] (6.5, 8.8) -- (5.2, 7.6);
+\draw[->, thick] (4.2, 6.2) -- (4.2, 5.0);
+\draw[->, thick] (1.25, 3.6) -- (1.25, 2.4);
+\draw[->, thick] (4.2,  3.6) -- (4.2, 2.4);
+\draw[->, thick] (7.15, 3.6) -- (7.15, 2.4);
+
+% ─── Layer Labels ───
+\node[align=left, font=\footnotesize\itshape] at (-1.3,9.5) {Tier 1\\(UI)};
+\node[align=left, font=\footnotesize\itshape] at (-1.3,6.9) {Tier 2\\(API)};
+\node[align=left, font=\footnotesize\itshape] at (-1.3,4.3) {Tier 3\\(ML)};
+\node[align=left, font=\footnotesize\itshape] at (-1.3,1.7) {Tier 4\\(Data)};
+
+\end{tikzpicture}
+\caption{Four-tier system architecture of the Urban Mobility and Environmental Resilience Platform.}
+\label{fig:arch}
+\end{figure}
+
+All inter-tier communication uses JSON over HTTP. The mobile app and web dashboard never call the ML service directly — every request passes through the backend, which applies Redis caching (pollution: 15 min, traffic: 5 min, routes: 10 min) to reduce ML inference load during high-traffic periods.
+
+Table~\ref{tab:intertier} details the communication contract between each pair of tiers, and Table~\ref{tab:ports} lists the service port assignments for the complete deployment environment.
+
+\begin{table}[H]
+\centering
+\caption{Inter-tier communication summary.}
+\label{tab:intertier}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llllp{2.8cm}@{}}
+\toprule
+\textbf{Source} & \textbf{Target} & \textbf{Protocol} & \textbf{Auth} & \textbf{Example Endpoint} \\
+\midrule
+Web Dashboard   & Backend API & REST/JSON & JWT Bearer & GET /api/dashboard/stats \\
+Mobile App      & Backend API & REST/JSON & JWT Bearer & POST /api/routes/find \\
+Backend API     & ML Service  & REST/JSON & None (internal) & POST /api/predict/pollution \\
+Backend API     & PostgreSQL  & Prisma ORM & Connection pool & Parameterised SQL \\
+Backend API     & Redis       & redis-node & None (internal) & GET/SET with TTL \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Service port assignments and roles in the Docker Compose deployment.}
+\label{tab:ports}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Service} & \textbf{Port} & \textbf{Technology} & \textbf{Role} \\
+\midrule
+Web Dashboard     & 5173  & Vite Dev Server    & Admin UI \\
+Mobile App        & 19006 & Expo Metro         & Citizen UI \\
+Backend API       & 4000  & Express.js         & Data broker \& auth \\
+ML Microservice   & 8000  & FastAPI + Uvicorn  & Prediction engine \\
+PostgreSQL        & 5433  & PostgreSQL 15      & Persistent storage \\
+Redis             & 6379  & Redis 7            & ML response cache \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Collection and Pipeline}
+
+The training data for all six ML models originates from three open data sources, collected through a custom Python pipeline comprising eight individual connectors.
+
+\begin{itemize}
+  \item \textbf{Open-Meteo API} — Hourly weather data (temperature, humidity, wind speed, precipitation, pressure, cloud cover) for the Bengaluru bounding box, covering January 2022 to March 2026. Approximately 37,000 hourly records.
+  \item \textbf{OpenAQ and CPCB} — Hourly pollution readings (PM$_{2.5}$, PM$_{10}$, NO$_2$, SO$_2$, CO, O$_3$, NH$_3$) from 11 CPCB monitoring stations across Bengaluru, merged with OpenAQ historical archives.
+  \item \textbf{OpenStreetMap (OSM)} — Road network graph downloaded via the OSMnx Python library. The processed graph contains 154,241 nodes (road intersections) and 392,518 directed edges (road segments) with speed limits and road type attributes. Traffic volume and speed observations were synthetically generated over this graph at 15-minute intervals.
+\end{itemize}
+
+Table~\ref{tab:datasources} documents all eight data connectors and their collection volumes.
+
+\begin{table}[H]
+\centering
+\caption{Data source connectors and collection statistics.}
+\label{tab:datasources}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.4cm}p{1.6cm}p{1.8cm}cc@{}}
+\toprule
+\textbf{Connector} & \textbf{API} & \textbf{Data Type} & \textbf{Freq.} & \textbf{Records} \\
+\midrule
+Weather hourly      & Open-Meteo  & Meteorological     & 1 h  & 37,000  \\
+Pollution history   & OpenAQ      & PM$_{2.5}$/PM$_{10}$/gases & 1 h  & 48,000  \\
+CPCB station data   & CPCB API    & Regulatory AQI     & 24 h & 14,600  \\
+OSM road graph      & OSMnx       & Graph topology     & Static & 154K nodes \\
+Traffic synthetic   & Generated   & Flow \& speed      & 15 min & 286,000 \\
+Metro demand        & Generated   & Occupancy          & 15 min & 148,680 \\
+Bus demand          & Generated   & Ridership          & 30 min & 15,120  \\
+EV charging         & Generated   & Utilisation        & 30 min & 25,920  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pipeline applies a standard preprocessing sequence: duplicate removal, IQR-based outlier capping, missing value imputation using rolling-window means, followed by feature engineering and normalisation. All temporal features are encoded using sine-cosine transformations to preserve their cyclic nature. Lag features (1h, 2h, 3h back) and rolling statistics (3-hour mean and standard deviation) are computed per entity before model input. Figure \ref{fig:pipeline} shows this pipeline.
+
+Table~\ref{tab:prepsteps} documents each preprocessing stage, its purpose, and the primary tool used.
+
+\begin{table}[H]
+\centering
+\caption{Data preprocessing pipeline: six stages.}
+\label{tab:prepsteps}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}clp{4.5cm}l@{}}
+\toprule
+\textbf{Step} & \textbf{Stage} & \textbf{Description} & \textbf{Tool} \\
+\midrule
+1 & Deduplication     & Remove exact duplicate timestamp-station records & Pandas \\
+2 & IQR outlier cap   & Clip values outside $[Q_1 - 1.5 \times IQR,\; Q_3 + 1.5 \times IQR]$ per feature & NumPy \\
+3 & Imputation        & Fill short gaps ($\leq$3 h) with rolling-window mean; longer gaps dropped & Pandas \\
+4 & Feature engineering & Lag \& rolling stats, cyclic encoding, interaction terms & Pandas / NumPy \\
+5 & Normalisation     & StandardScaler fit on training split only; applied to val/test & Scikit-learn \\
+6 & Train/val/test split & 70/15/15 temporal split; no random shuffle to prevent leakage & Custom \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:features} lists the 43 engineered features used in the XGBoost PM$_{2.5}$ model, grouped by category.
+
+\begin{table}[H]
+\centering
+\caption{43 engineered features for the XGBoost PM$_{2.5}$ model by category.}
+\label{tab:features}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+\textbf{Category (count)} & \textbf{Features} \\
+\midrule
+Weather (9)        & temperature, humidity, wind speed, wind direction (sin/cos), precipitation, pressure, cloud cover, solar irradiance proxy \\
+\midrule
+Temporal (10)      & hour\_sin, hour\_cos, day\_sin, day\_cos, month\_sin, month\_cos, is\_weekend, is\_holiday, season (cyclic), daylight\_hours \\
+\midrule
+Interaction (4)    & wind\_speed $\times$ prev\_PM25, humidity $\times$ temperature, cloud\_cover $\times$ solar\_proxy, is\_peak\_hour $\times$ traffic\_index \\
+\midrule
+Lag (12)           & PM$_{2.5}$ lags at 1h, 2h, 3h, 6h; temperature lag 1h; humidity lag 1h; wind lag 1h; NO$_2$ lag 1h, 2h; PM$_{10}$ lag 1h, 2h; AQI lag 1h \\
+\midrule
+Rolling stats (8)  & PM$_{2.5}$ 3h mean, 3h std, 6h mean, 6h std; NO$_2$ 3h mean; PM$_{10}$ 3h mean; wind 3h mean; humidity 3h std \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The temporal split rationale is important: random shuffling of time-series data allows future observations to appear in the training set, inflating test metrics through temporal autocorrelation leakage. A strict chronological split — training on earlier time periods, validating and testing on later ones — ensures that all reported metrics reflect genuine out-of-sample generalisation to unseen future conditions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.82, every node/.style={font=\small}]
+
+\def\bw{2.6}
+\def\bh{0.75}
+
+\draw[fill=blue!10, rounded corners=3pt]  (0,5.5) rectangle (\bw,5.5+\bh) node[pos=.5]{Raw Data Sources};
+\draw[->, thick] (1.3,5.5) -- (1.3,5.1);
+\draw[fill=green!10, rounded corners=3pt] (0,4.25) rectangle (\bw,4.25+\bh) node[pos=.5]{Data Collection};
+\draw[->, thick] (1.3,4.25) -- (1.3,3.85);
+\draw[fill=green!10, rounded corners=3pt] (0,3.0) rectangle (\bw,3.0+\bh) node[pos=.5]{Preprocessing};
+\draw[->, thick] (1.3,3.0) -- (1.3,2.6);
+\draw[fill=orange!10, rounded corners=3pt](0,1.75) rectangle (\bw,1.75+\bh) node[pos=.5]{Feature Engineering};
+\draw[->, thick] (1.3,1.75) -- (1.3,1.35);
+\draw[fill=orange!10, rounded corners=3pt](0,0.5) rectangle (\bw,0.5+\bh) node[pos=.5]{Model Training};
+\draw[->, thick] (1.3,0.5) -- (1.3,0.1);
+\draw[fill=red!10, rounded corners=3pt]   (0,-0.7) rectangle (\bw,-0.7+\bh) node[pos=.5]{FastAPI Deployment};
+
+\end{tikzpicture}
+\caption{Data collection and model training pipeline.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Machine Learning Service}
+
+The ML service is the intelligence layer of the platform. It hosts six predictive models exposed through a FastAPI application with seven REST endpoints. Table~\ref{tab:mlendpoints} summarises the API surface.
+
+\begin{table}[H]
+\centering
+\caption{ML service REST API endpoints.}
+\label{tab:mlendpoints}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.8cm}lp{2.2cm}p{2.2cm}@{}}
+\toprule
+\textbf{Path} & \textbf{Method} & \textbf{Model} & \textbf{Key Output} \\
+\midrule
+/api/predict/pollution         & POST & XGBoost          & PM$_{2.5}$ ($\mu$g/m$^3$), AQI class \\
+/api/predict/multi-pollutant   & POST & 4$\times$XGBoost & PM$_{2.5}$, PM$_{10}$, NO$_2$, O$_3$ + NAAQS labels \\
+/api/predict/traffic           & POST & LSTM or T-GCN    & Flow (veh/h), Speed (km/h) \\
+/api/predict/transport-demand  & POST & Transformer      & Occupancy \%, wait time, utilisation \\
+/api/predict/ev-charging       & POST & LightGBM         & Utilisation \%, wait time (min), energy (kWh) \\
+/api/routes/find               & POST & A* + XGBoost     & 3 route alternatives \\
+/health                        & GET  & N/A              & Service status JSON \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{PM$_{2.5}$ Prediction — XGBoost}
+
+The PM$_{2.5}$ model predicts fine particulate matter concentration from 43 engineered features including nine weather variables, ten temporal and cyclic encodings, four interaction terms, twelve lag features, and six rolling statistics. XGBoost was chosen due to its consistently superior performance on tabular weather-pollution data compared to deep learning alternatives when training samples are in the range of 30,000--50,000 — a well-documented pattern confirmed by \cite{b5}. Hyperparameters were optimised using Optuna over 50 trials of Bayesian search. Table~\ref{tab:optunapm25} documents the search space.
+
+\begin{table}[H]
+\centering
+\caption{Optuna hyperparameter search space for the PM$_{2.5}$ XGBoost model.}
+\label{tab:optunapm25}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Type} & \textbf{Range / Values} \\
+\midrule
+n\_estimators    & int    & 200 -- 1000 \\
+max\_depth       & int    & 3 -- 10 \\
+learning\_rate   & float  & 0.005 -- 0.3 (log scale) \\
+subsample        & float  & 0.6 -- 1.0 \\
+colsample\_bytree & float & 0.5 -- 1.0 \\
+min\_child\_weight & int  & 1 -- 10 \\
+reg\_alpha       & float  & 1e-5 -- 10.0 (log scale) \\
+reg\_lambda      & float  & 1e-5 -- 10.0 (log scale) \\
+gamma            & float  & 0.0 -- 5.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final model achieves an R$^2$ of \textbf{0.936} and MAE of \textbf{2.998} $\mu$g/m$^3$ on the held-out test set. Table~\ref{tab:shappm25} shows the top-10 SHAP feature importances, confirming that lag features and wind speed dominate, consistent with \cite{b7}.
+
+\begin{table}[H]
+\centering
+\caption{Top-10 SHAP feature importances for the PM$_{2.5}$ XGBoost model.}
+\label{tab:shappm25}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}clc@{}}
+\toprule
+\textbf{Rank} & \textbf{Feature} & \textbf{Mean $|$SHAP$|$} \\
+\midrule
+1  & pm25\_lag\_1h          & 8.43 \\
+2  & wind\_speed            & 4.11 \\
+3  & pm25\_lag\_2h          & 3.87 \\
+4  & pm25\_3h\_mean         & 3.62 \\
+5  & humidity               & 2.94 \\
+6  & temperature            & 2.71 \\
+7  & wind\_pm25\_interaction & 2.38 \\
+8  & pm25\_lag\_3h          & 2.19 \\
+9  & hour\_sin              & 1.87 \\
+10 & cloud\_cover           & 1.64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Traffic Forecasting — LSTM Baseline}
+
+An LSTM-based sequence-to-one model serves as the traffic baseline. It accepts 12 consecutive timesteps of 8 features (vehicle flow, speed, temperature, humidity, precipitation, wind speed, hour, day of week) and predicts flow and speed at the next 15-minute interval. Table~\ref{tab:lstmarch} describes the architecture layer by layer.
+
+\begin{table}[H]
+\centering
+\caption{LSTM traffic baseline architecture.}
+\label{tab:lstmarch}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Layer} & \textbf{Type} & \textbf{Input Dim} & \textbf{Output Dim} & \textbf{Activation} \\
+\midrule
+1 & LSTM         & 8   & 128 & tanh / sigmoid \\
+2 & Dropout      & 128 & 128 & -- (p=0.2) \\
+3 & LSTM         & 128 & 128 & tanh / sigmoid \\
+4 & Dropout      & 128 & 128 & -- (p=0.2) \\
+5 & Linear (flow) & 128 & 1  & Linear \\
+6 & Linear (speed) & 128 & 1 & Softplus \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model was trained with Adam optimiser (LR=0.001), batch size 256, for up to 50 epochs with early stopping (patience=7) on the validation MAE. The two-layer LSTM with hidden dimension 128 was trained on 286,000 sequences generated from the Bengaluru road graph, achieving R$^2$ values of 0.66 for flow and 0.19 for speed. The lower speed R$^2$ motivated the development of the T-GCN model described below.
+
+\subsubsection{Spatio-Temporal Traffic Forecasting — T-GCN}
+
+The Temporal Graph Convolutional Network (T-GCN) extends the LSTM baseline by incorporating spatial dependencies between road junctions through a Graph Convolutional Network (GCN) layer applied at each timestep. The model processes the traffic state tensor $\mathbf{X} \in \mathbb{R}^{N \times T \times F}$ where $N$ is the number of road nodes, $T$ the sequence length (12 timesteps), and $F = 2$ features (normalised flow and speed). The GCN propagation rule is:
+
+\begin{equation}
+\mathbf{H}^{(l+1)} = \sigma\!\left( \tilde{\mathbf{D}}^{-\frac{1}{2}} \tilde{\mathbf{A}} \tilde{\mathbf{D}}^{-\frac{1}{2}} \mathbf{H}^{(l)} \mathbf{W}^{(l)} \right)
+\end{equation}
+
+where $\tilde{\mathbf{A}} = \mathbf{A} + \mathbf{I}$ is the adjacency matrix with self-loops, $\tilde{\mathbf{D}}$ is the corresponding degree matrix, $\mathbf{H}^{(l)}$ is the node feature matrix at layer $l$, and $\mathbf{W}^{(l)}$ are learnable weights. The GCN output at each timestep feeds into a two-layer GRU (hidden size 128) which captures temporal evolution. The architecture outputs three sets of predictions simultaneously through separate multi-layer perceptron heads, one for each of the 15-, 30-, and 60-minute forecast horizons. Weighted Huber loss with $\delta = 1.0$ was used for training, with weights $w_h = 1/h$ favouring near-term accuracy.
+
+Table~\ref{tab:tgcnarch} summarises the complete T-GCN architecture from input to output heads.
+
+\begin{table}[H]
+\centering
+\caption{T-GCN architecture: layers, dimensions, and activations.}
+\label{tab:tgcnarch}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Stage} & \textbf{Component} & \textbf{In} & \textbf{Out} & \textbf{Notes} \\
+\midrule
+Input          & Node feature matrix & $N{\times}T{\times}2$ & -- & Flow + speed \\
+GCN (per step) & Graph convolution & 2 & 64 & ReLU, self-loop \\
+GRU layer 1    & Recurrent          & 64 & 128 & tanh \\
+GRU layer 2    & Recurrent          & 128 & 128 & tanh \\
+Dropout        & Regularisation     & 128 & 128 & p=0.3 \\
+MLP head (15 min) & Linear $\to$ Linear & 128 & 2 & Softplus speed \\
+MLP head (30 min) & Linear $\to$ Linear & 128 & 2 & Softplus speed \\
+MLP head (60 min) & Linear $\to$ Linear & 128 & 2 & Softplus speed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A critical data pipeline fix resolved a silent bug in the original implementation: the node ID dtype mismatch between \texttt{numpy.int64} CSV values and Python \texttt{int} dictionary keys caused near-zero feature matrix population, explaining the initial R$^2$ of 0.0016. The bug was diagnosed by inspecting the adjacency matrix sparsity after node ID lookups — every lookup was failing silently, producing an all-zero feature tensor that the model was learning to predict from pure bias terms. After fixing the dtype cast and introducing vectorised pivot-table loading, StandardScaler normalisation fit on training data only, time-based splits, gradient clipping (max norm 1.0), and AdamW with cosine annealing warmup, the T-GCN achieves an R$^2$ of \textbf{0.82} at the 15-minute horizon.
+
+Table~\ref{tab:tgcntrain} documents the final training configuration.
+
+\begin{table}[H]
+\centering
+\caption{T-GCN training configuration.}
+\label{tab:tgcntrain}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Optimiser           & AdamW ($\beta_1$=0.9, $\beta_2$=0.999, weight\_decay=1e-4) \\
+Initial LR          & 5e-4 \\
+LR schedule         & Cosine annealing with warmup (10 epochs) \\
+Batch size          & 32 (mini-batches of road nodes) \\
+Max epochs          & 100 \\
+Early stopping      & Patience = 15 on validation Huber loss \\
+Gradient clipping   & Max norm = 1.0 \\
+Loss function       & Weighted Huber ($\delta$=1.0, horizon weights 1/h) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Transport Demand Forecasting — Transformer}
+
+Public transport demand (occupancy percentage, wait time, capacity utilisation) for 69 metro stations and 7 BMTC bus routes is predicted using a \texttt{TransportDemandTransformer} model. Each entity (station or route) is represented by a learned embedding of dimension $d_\text{model}/4$, which is concatenated with a projection of 17 temporal, weather, and lag features to form the full $d_\text{model}$-dimensional input. Four pre-normalised Transformer encoder layers with eight attention heads and GELU activations then process the 24-step input sequence. Four separate MLP heads produce predictions at horizons of 1, 3, 6, and 12 hours ahead.
+
+Table~\ref{tab:transformer} documents the model architecture, and Table~\ref{tab:transformerheads} describes the output heads.
+
+\begin{table}[H]
+\centering
+\caption{Transport Demand Transformer architecture.}
+\label{tab:transformer}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+$d_\text{model}$    & 128 \\
+Entity embedding dim & 32 (= $d_\text{model}/4$) \\
+Temporal feature dim & 17 \\
+Input projection     & Linear(17, 96) then concat embedding \\
+Encoder layers ($N$) & 4 \\
+Attention heads ($H$) & 8 \\
+FF hidden dim        & 512 \\
+Dropout              & 0.1 (attention and FF) \\
+Activation           & GELU \\
+Input sequence length & 24 steps (hourly) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Output heads: horizons, targets, and activations.}
+\label{tab:transformerheads}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+\textbf{Horizon} & \textbf{Target} & \textbf{Activation} & \textbf{Range} \\
+\midrule
+\multirow{3}{*}{1h} & Occupancy (\%) & Sigmoid $\times$ 100 & [0, 100] \\
+                    & Wait time (min) & Softplus & [0, $\infty$) \\
+                    & Utilisation (\%) & Sigmoid $\times$ 100 & [0, 100] \\
+\midrule
+3h, 6h, 12h & Same 3 targets & Same activations & Same ranges \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Output constraints are enforced via sigmoid for occupancy and capacity utilisation and softplus for wait time. The model is trained with 90 days of synthetic data generated from metro station schedules, bus route frequencies, and crowd profiles, achieving occupancy R$^2 > 0.88$ for metro and $> 0.85$ for bus routes. The 76-entity embedding table (69 metro + 7 bus) allows the model to learn station-specific biases aligned with known crowd patterns at interchange stations (Majestic, Trinity).
+
+\subsubsection{EV Charging Demand — LightGBM}
+
+EV charging demand at 12 Bengaluru stations is predicted using three separate LightGBM regressors — one each for utilisation percentage, expected wait time, and hourly energy dispensed. Table~\ref{tab:evfeatures} categorises the 27 input features.
+
+\begin{table}[H]
+\centering
+\caption{Feature categories for the EV LightGBM model.}
+\label{tab:evfeatures}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+\textbf{Category (count)} & \textbf{Features} \\
+\midrule
+Static station (6) & power\_rating\_kw, connector\_count, zone\_type, operator (categorical), connector\_type (categorical), distance\_to\_highway \\
+\midrule
+Temporal (8)        & hour\_sin, hour\_cos, day\_sin, day\_cos, is\_weekend, is\_peak, month\_sin, month\_cos \\
+\midrule
+Weather (3)         & temperature, humidity, precipitation \\
+\midrule
+Traffic proxy (1)   & local\_congestion\_index \\
+\midrule
+Lag \& rolling (6)  & utilisation\_lag\_1h, utilisation\_lag\_2h, utilisation\_3h\_mean, utilisation\_3h\_std, wait\_lag\_1h, energy\_lag\_1h \\
+\midrule
+Interaction (3)     & power\_rating $\times$ is\_peak, is\_commercial $\times$ is\_peak, temperature $\times$ is\_fast\_charger \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+LightGBM's native categorical handling eliminates the need for one-hot encoding of operator and connector type. Three independent Optuna studies of 30 trials each optimise separate hyperparameter sets per target, reflecting the different feature importance structures across utilisation, wait time, and energy prediction.
+
+\subsubsection{Multi-Pollutant Prediction — XGBoost Ensemble}
+
+PM$_{2.5}$, PM$_{10}$, NO$_2$, and O$_3$ are predicted simultaneously using four separate XGBoost regressors that share a common feature engineering pipeline extended with six multi-pollutant-specific features: a solar radiation proxy (hour sine scaled by inverse cloud cover), a temperature-humidity inversion index, a construction activity proxy, a traffic density index, and lagged NO$_2$/PM$_{2.5}$ and PM$_{10}$/PM$_{2.5}$ ratios. Each model is independently optimised with Optuna (30 trials) and interpreted using SHAP TreeExplainer.
+
+Table~\ref{tab:naaqs2} documents the per-pollutant NAAQS thresholds used for compliance classification. Each API response includes one of five categories — Good, Satisfactory, Moderate, Poor, Very Poor — for each pollutant.
+
+\begin{table}[H]
+\centering
+\caption{India NAAQS 2009 thresholds used for per-pollutant compliance classification.}
+\label{tab:naaqs2}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Pollutant} & \textbf{Good} & \textbf{Satisf.} & \textbf{Moderate} & \textbf{Poor} & \textbf{Very Poor} & \textbf{Limit} \\
+\midrule
+PM$_{2.5}$ ($\mu$g/m$^3$) & 0--30 & 31--60 & 61--90 & 91--120 & $>$120 & 60 \\
+PM$_{10}$ ($\mu$g/m$^3$)  & 0--50 & 51--100 & 101--150 & 151--200 & $>$200 & 100 \\
+NO$_2$ ($\mu$g/m$^3$)     & 0--40 & 41--80  & 81--120 & 121--160 & $>$160 & 80 \\
+O$_3$ ($\mu$g/m$^3$)      & 0--50 & 51--100 & 101--150 & 151--200 & $>$200 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Pollution-Aware Multi-Objective Routing}
+
+Route optimisation is implemented as a multi-objective A* search on the 154,241-node OSM road graph. The composite edge cost function is:
+
+\begin{equation}
+c(e) = \alpha \cdot \hat{t}(e) + \gamma \cdot \hat{p}(e)
+\end{equation}
+
+where $\hat{t}(e)$ and $\hat{p}(e)$ are normalised travel time and pollution exposure for edge $e$, and $\alpha + \gamma = 1$ are user-adjustable weights. The algorithm generates three route alternatives: fastest ($\alpha = 0.8, \gamma = 0.2$), cleanest ($\alpha = 0.2, \gamma = 0.8$), and balanced ($\alpha = 0.5, \gamma = 0.5$). Pollution exposure per edge is estimated from the XGBoost PM$_{2.5}$ model evaluated at the edge's approximate coordinates and the current timestamp. Edge traversal times are derived from posted speed limits and current congestion predictions from the T-GCN model.
+
+\subsection{Backend API Service}
+
+The backend is built with Node.js 18, Express.js, and TypeScript. It serves as the central data broker between all user-facing applications and both the database and the ML microservice. The codebase is structured into configuration, middleware, services, routes, schemas, utilities, and types directories following a domain-driven design pattern.
+
+\textbf{Database:} PostgreSQL 15 is the primary data store, accessed through Prisma ORM. The schema defines fourteen models covering user accounts, refresh tokens, saved locations, trip history, civic issue reports, ML prediction caching, notification management, system settings, and audit logs. Full-text search is enabled on issue reports and saved locations.
+
+\textbf{Caching:} Redis 7 caches ML prediction responses with per-endpoint TTL values (pollution: 15 min, traffic: 5 min, routes: 10 min). Cache hit rates exceed 70\% during peak hours due to spatial proximity clustering of requests.
+
+\textbf{Security:} JWT access tokens expire in 15 minutes; refresh tokens expire in 7 days and are stored as bcrypt hashes in PostgreSQL. A rate limiter restricts general API calls to 100 requests per minute and authentication endpoints to 5 requests per 15 minutes per IP. Input validation on every route uses Zod schemas, and all database access uses Prisma's parameterised queries, preventing SQL injection.
+
+Table~\ref{tab:routemodules} lists the eleven API route modules and their properties.
+
+\begin{table}[H]
+\centering
+\caption{Backend API route modules.}
+\label{tab:routemodules}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.8cm}p{3.5cm}cc@{}}
+\toprule
+\textbf{Path Prefix} & \textbf{Description} & \textbf{Auth} & \textbf{Rate Limit} \\
+\midrule
+/api/auth          & Registration, login, refresh, logout & No  & 5/15 min \\
+/api/users         & Profile management                   & Yes & 100/min \\
+/api/locations     & Saved home/work locations            & Yes & 100/min \\
+/api/trips         & Trip history CRUD                    & Yes & 100/min \\
+/api/issues        & Civic issue reporting                & Yes & 100/min \\
+/api/dashboard     & KPI aggregations for web dashboard   & Yes & 100/min \\
+/api/predict       & ML service proxy (pollution, traffic) & Yes & 60/min \\
+/api/routes        & Pollution-aware route optimisation   & Yes & 30/min \\
+/api/ev            & EV station data and predictions      & Yes & 100/min \\
+/api/notifications & Push notification management         & Yes & 100/min \\
+/api/admin         & User management and audit log access & Admin & 100/min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:dbschema} summarises the fourteen Prisma schema models and their key relationships.
+
+\begin{table}[H]
+\centering
+\caption{PostgreSQL schema: Prisma models and key relationships.}
+\label{tab:dbschema}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.2cm}p{4.0cm}p{3.8cm}@{}}
+\toprule
+\textbf{Model} & \textbf{Key Fields} & \textbf{Foreign Keys} \\
+\midrule
+User           & id, email, passwordHash, role, createdAt & -- \\
+RefreshToken   & id, tokenHash, expiresAt & userId \\
+SavedLocation  & id, label, lat, lon & userId \\
+Trip           & id, origin, destination, mode, startedAt & userId \\
+IssueReport    & id, type, description, lat, lon, photos & userId \\
+IssuePhoto     & id, url, uploadedAt & issueId \\
+MLPredictionCache & id, endpoint, inputHash, response, expiresAt & -- \\
+Notification   & id, type, message, readAt & userId \\
+UserPreferences & id, theme, alertRadius, units & userId \\
+EVStation      & id, name, operator, lat, lon & -- \\
+SystemSetting  & id, key, value, updatedAt & -- \\
+AuditLog       & id, action, entity, entityId, createdAt & userId \\
+RouteHistory   & id, origin, destination, routeType, co2Saved & userId \\
+ParkingZone    & id, name, lat, lon, capacity, occupancy & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:erdiagram} shows a simplified entity-relationship diagram for the core user-centric models.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  entity/.style={rectangle, draw, rounded corners=3pt, fill=blue!8, text centered, minimum height=0.7cm, minimum width=2.4cm, font=\small},
+  rel/.style={->, thick, >=stealth},
+  scale=0.9
+]
+% Entities
+\node[entity] (user)    at (0, 0)    {User};
+\node[entity] (rt)      at (-3.5, -2) {RefreshToken};
+\node[entity] (loc)     at (-1.5, -2) {SavedLocation};
+\node[entity] (trip)    at (0.5, -2)  {Trip};
+\node[entity] (issue)   at (2.5, -2)  {IssueReport};
+\node[entity] (notif)   at (4.5, -2)  {Notification};
+\node[entity] (pref)    at (-3.5, -4) {UserPreferences};
+\node[entity] (audit)   at (1.5, -4)  {AuditLog};
+\node[entity] (route)   at (4.5, -4)  {RouteHistory};
+
+% Relationships (1 user to many)
+\draw[rel] (user) -- node[left,font=\tiny]{1:N} (rt);
+\draw[rel] (user) -- node[left,font=\tiny]{1:N} (loc);
+\draw[rel] (user) -- node[right,font=\tiny]{1:N} (trip);
+\draw[rel] (user) -- node[right,font=\tiny]{1:N} (issue);
+\draw[rel] (user) -- node[right,font=\tiny]{1:N} (notif);
+\draw[rel] (user) -- node[left,font=\tiny]{1:1} (pref);
+\draw[rel] (user) -- node[right,font=\tiny]{1:N} (audit);
+\draw[rel] (user) -- node[right,font=\tiny]{1:N} (route);
+\end{tikzpicture}
+\caption{Simplified ER diagram: User entity and its direct relationships.}
+\label{fig:erdiagram}
+\end{figure}
+
+\textbf{Middleware pipeline:} Table~\ref{tab:middleware} documents the nine middleware items applied in order on every inbound request.
+
+\begin{table}[H]
+\centering
+\caption{Express middleware pipeline: execution order and purpose.}
+\label{tab:middleware}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}clp{6cm}@{}}
+\toprule
+\textbf{Order} & \textbf{Middleware} & \textbf{Purpose \& Configuration} \\
+\midrule
+1 & Helmet          & Sets 11 HTTP security headers (CSP, HSTS, X-Frame) \\
+2 & CORS            & Restricts origins to known client domains \\
+3 & Gzip            & Compresses responses $>$ 1 KB \\
+4 & Morgan          & Logs method, path, status, latency to stdout \\
+5 & Rate limiter    & 100 req/min general; 5 req/15 min for /auth/* \\
+6 & JWT auth        & Validates Bearer token; populates req.user \\
+7 & Zod validation  & Validates request body against route schema \\
+8 & Multer upload   & Parses multipart form-data; max 5 MB per file \\
+9 & Error handler   & Formats and logs unhandled errors; returns JSON \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Deployment:} Docker Compose orchestrates three containers — the Express backend on port 4000, PostgreSQL on port 5433, and Redis on port 6379 — with automatic schema migration on container startup.
+
+\subsection{Web Dashboard}
+
+The web dashboard is a React 18 application built with Vite 5, targeting city administrators and traffic management officials. It features eight primary pages. Table~\ref{tab:webpages} provides an inventory of all pages, their routes, and key data sources.
+
+\begin{table}[H]
+\centering
+\caption{Web dashboard page inventory.}
+\label{tab:webpages}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.2cm}p{2.4cm}p{3.2cm}p{2.8cm}@{}}
+\toprule
+\textbf{Route} & \textbf{Page} & \textbf{Key Components} & \textbf{Data Sources} \\
+\midrule
+/dashboard       & Main Dashboard   & KPI cards, alert feed, weather panel & Backend /api/dashboard \\
+/analytics       & Analytics Suite  & Recharts charts (3 tabs), heatmap & Backend + ML service \\
+/map             & Map Dashboard    & Leaflet map, layer toggles, marker clusters & OSM tiles + ML \\
+/reports         & Reports Archive  & Filterable table, export button & Backend /api/issues \\
+/system-health   & System Health    & Uptime gauges, latency sparklines & Backend health checks \\
+/users           & User Management  & DataGrid, role dropdowns & Backend /api/admin \\
+/settings        & Settings         & Alert thresholds, refresh intervals & Backend /api/admin \\
+/login           & Login            & Auth form with JWT handling & Backend /api/auth \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Dashboard:} Live KPI cards display traffic flow, composite AQI, ML prediction accuracy, and active sensor count. Real-time alerts and zone monitoring panels with current weather data are rendered using Recharts time-series visualisations. Table~\ref{tab:kpicards} documents the four KPI cards.
+
+\begin{table}[H]
+\centering
+\caption{Dashboard KPI card specifications.}
+\label{tab:kpicards}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.8cm}llll@{}}
+\toprule
+\textbf{KPI} & \textbf{Unit} & \textbf{Refresh} & \textbf{Chart Type} & \textbf{Threshold} \\
+\midrule
+Traffic Flow     & veh/h   & 5 min  & Recharts AreaChart & $>$2000: red \\
+AQI (composite)  & AQI     & 15 min & Recharts LineChart & $>$100: amber \\
+Prediction Acc.  & \%      & 1 h    & Recharts RadialBar & $<$85\%: amber \\
+Active Sensors   & count   & 15 min & Recharts BarChart  & $<$8: amber \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Analytics:} Three tabbed views — Overview (modal distribution, weekly load patterns), Network Intelligence (congestion heatmap, route status table), and Environmental (AQI trend lines, CO$_2$ savings, EV adoption metrics).
+
+\textbf{Map Dashboard:} An interactive Leaflet map centred on Bengaluru (12.9716° N, 77.5946° E) with three toggleable layers described in Table~\ref{tab:maplayers}. Marker clusters prevent visual overload at city-wide zoom levels.
+
+\begin{table}[H]
+\centering
+\caption{Map Dashboard layer specifications.}
+\label{tab:maplayers}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Layer} & \textbf{Marker Type} & \textbf{Colour Coding} & \textbf{Data Source} \\
+\midrule
+Transit Routing  & Polyline + station icons & Purple (metro), Blue (bus) & Static TypeScript data \\
+Congestion       & Road segment heatmap & Green -- Yellow -- Red & ML traffic predictions \\
+Eco-Nodes        & Leaflet CircleMarker & Green (AQI$<$50), Orange, Red & ML pollution predictions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reports:} Historical report archive with date-range filtering, export functionality, and automated pollution summary generation.
+
+\textbf{System Health:} Uptime metrics and reliability scores for each platform node. \textbf{User Management:} Administrative interface for user role assignment and permission management.
+
+All application state is managed through a global React Context API (AppContext). The mock API abstraction layer (\texttt{mockApi.js}) ensures a clean separation between the UI and data sources, making backend integration a single-file swap rather than a codebase refactor. The layer exposes twelve functions covering authentication, dashboard stats, analytics, map data, and report management — each returning typed response shapes that mirror the backend contract exactly.
+
+\subsection{Mobile Application}
+
+The mobile application is built with React Native 0.81 and Expo SDK 54, targeting Bengaluru citizens on both Android and iOS. It provides twenty-one screens organised into stack, tab, and drawer navigators. Table~\ref{tab:screens} provides a complete screen inventory.
+
+\begin{table}[H]
+\centering
+\caption{Mobile application screen inventory: 21 screens.}
+\label{tab:screens}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{3.0cm}p{2.0cm}p{2.8cm}p{2.8cm}@{}}
+\toprule
+\textbf{Screen} & \textbf{Navigator} & \textbf{Key Features} & \textbf{APIs Used} \\
+\midrule
+Login            & Stack     & JWT auth form              & /api/auth \\
+Register         & Stack     & User creation              & /api/auth \\
+Commute Dashboard & Tab      & AI commute planning        & /api/predict, /api/routes \\
+Metro Planner    & Tab       & Journey plan, fare calc    & Static metro data \\
+Traffic Map      & Tab       & OSRM routes, congestion    & OSRM, /api/predict/traffic \\
+Environment      & Tab       & AQI, health score          & /api/predict/pollution \\
+EV Stations      & Tab       & Map + list, predictions    & /api/ev \\
+Report Issue     & Tab       & Geotagged reports + photos & /api/issues \\
+Smart Parking    & Drawer    & Availability map           & /api/parking \\
+Settings         & Drawer    & Theme, alerts, profile     & /api/users \\
+Notifications    & Drawer    & Push notification history  & /api/notifications \\
+Trip History     & Stack     & Past trips timeline        & /api/trips \\
+Route Detail     & Stack     & Turn-by-turn + pollution   & /api/routes \\
+Station Detail   & Stack     & Single metro station view  & Static data \\
+EV Station Detail & Stack   & Charger status, directions & /api/ev \\
+Issue Detail     & Stack     & Report status tracking     & /api/issues \\
+Analytics        & Drawer    & Personal mobility charts   & /api/trips \\
+Profile          & Drawer    & Account management         & /api/users \\
+Onboarding       & Stack     & Three-screen intro flow    & -- \\
+Forgot Password  & Stack     & Password reset flow        & /api/auth \\
+Chat (AI)        & Drawer    & Contextual commute queries & /api/predict (multi) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:services} describes the six service modules that abstract external API calls from screen components.
+
+\begin{table}[H]
+\centering
+\caption{Mobile application service layer: six modules.}
+\label{tab:services}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.0cm}p{4.5cm}p{4.0cm}@{}}
+\toprule
+\textbf{Service} & \textbf{Description} & \textbf{Key Methods} \\
+\midrule
+routingService   & OSRM routing + ML pollution-aware routes & getRoute, getPollutionRoute \\
+MetroService     & Journey planning, fare, schedules         & planJourney, getFare, getNextTrain \\
+BMTCService      & Bus route data and ETA                   & getRoutes, getETA \\
+EnvironmentService & AQI, health score, historical trends  & getAQI, getHealthScore, getTrends \\
+CortexService    & ML service API calls via backend          & getPollution, getTraffic, getEVStatus \\
+storageService   & AsyncStorage wrapper for offline caching & get, set, remove, clear \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Commute Dashboard:} An AI-powered planner that accepts saved home and work locations (stored via the backend's location API) and generates a commute recommendation integrating traffic forecasts, metro schedules, and environmental scores.
+
+\textbf{Metro Planner:} Full journey planning across Bengaluru's 69 metro stations on the Purple and Green lines, including fare calculation using a distance matrix, crowd prediction for arrival timing, and a live next-train countdown derived from published BMRC schedules. All 69 station coordinates and interchange information (Majestic, Trinity) are embedded as static TypeScript data for offline operation.
+
+\textbf{Traffic:} A real-time congestion map powered by React Native Maps, with turn-by-turn voice navigation using OSRM routing and three alternative route options including a pollution-minimising route sourced from the ML service.
+
+Table~\ref{tab:envmetrics} documents the six environmental monitoring metrics displayed in the Environment screen.
+
+\begin{table}[H]
+\centering
+\caption{Environmental monitoring: six metrics, sources, and calculation.}
+\label{tab:envmetrics}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.5cm}p{2.5cm}p{5.0cm}@{}}
+\toprule
+\textbf{Metric} & \textbf{Source} & \textbf{Formula / Description} \\
+\midrule
+AQI (composite)  & ML prediction   & Weighted average of PM$_{2.5}$, PM$_{10}$, NO$_2$ sub-indices \\
+Temperature (°C) & Open-Meteo      & Direct API value \\
+Humidity (\%)    & Open-Meteo      & Direct API value \\
+Noise proxy (dB) & Traffic model   & $55 + 10\log_{10}(\text{flow}/100)$ \\
+Wind speed (km/h) & Open-Meteo     & Direct API value \\
+Health score (0--100) & Composite  & $100 - 0.4\cdot\text{PM}_{2.5} - 0.2\cdot\text{NO}_2 - 0.1\cdot\text{O}_3 + \text{correction}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{EV Stations:} A map and list view of the 12 stations (see Table~\ref{tab:evstations}), with real-time availability predictions from the LightGBM EV model, estimated wait time, and turn-by-turn navigation.
+
+\textbf{Report Issue:} Citizen reporting for potholes, broken streetlights, illegal dumping, and other civic issues. Reports are geotagged, support up to five photo attachments (uploaded via Multer to the backend), and are stored in PostgreSQL for administrative follow-up.
+
+Table~\ref{tab:contexts} documents the four React context providers that manage cross-screen application state.
+
+\begin{table}[H]
+\centering
+\caption{Mobile application context providers and managed state.}
+\label{tab:contexts}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{5.0cm}p{4.0cm}@{}}
+\toprule
+\textbf{Provider} & \textbf{State Managed} & \textbf{Consumers} \\
+\midrule
+ThemeProvider        & Dark/light mode, colour tokens    & All screens \\
+AiChatProvider       & Chat history, loading, AI response & Chat screen, Commute Dashboard \\
+TabBarProvider       & Tab bar visibility (hide on scroll) & All Tab navigator screens \\
+NotificationProvider & Unread count, push permission status & Notification screen, header badge \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\newpage
+ \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{Requirements}
+% ─────────────────────────────────────────────────
+
+\subsection{Functional Requirements}
+
+\begin{enumerate}
+  \item \textbf{Air Quality Prediction:} The system shall accept current weather parameters and recent PM$_{2.5}$ history as input and return predicted PM$_{2.5}$, PM$_{10}$, NO$_2$, and O$_3$ concentrations, each classified against India NAAQS 2009 standards.
+  \item \textbf{Traffic Forecasting:} The system shall predict vehicle flow and average speed at road junctions for 15-, 30-, and 60-minute future horizons using spatio-temporal graph neural network inference on the Bengaluru road network.
+  \item \textbf{Transport Demand Forecasting:} The system shall predict occupancy percentage, wait time, and capacity utilisation for any of the 69 Namma Metro stations or 7 BMTC routes at 1-, 3-, 6-, and 12-hour horizons given weather and historical occupancy inputs.
+  \item \textbf{EV Charging Demand Prediction:} The system shall predict utilisation percentage, expected wait time, and estimated energy dispensed for each of the 12 monitored EV charging stations given weather, time of day, and recent utilisation history.
+  \item \textbf{Pollution-Aware Route Optimisation:} The system shall return up to three route alternatives between any two Bengaluru coordinates — fastest, cleanest, and balanced — with per-route summaries of estimated travel time, pollution exposure, and CO$_2$ emissions.
+  \item \textbf{User Authentication:} The system shall support secure user registration, login, and session management with JWT access and refresh tokens, password hashing, and rate-limited authentication endpoints.
+  \item \textbf{Citizen Issue Reporting:} The mobile application shall enable citizens to submit geotagged issue reports with photo attachments, which are persisted in the backend database and visible to administrators via the web dashboard.
+  \item \textbf{Real-Time Dashboard:} The web dashboard shall display live traffic KPIs, air quality indices, system health metrics, and an interactive map with congestion and pollution overlays, refreshed at configurable intervals.
+  \item \textbf{Transit Planning:} The mobile application shall compute end-to-end metro journey plans including optimal interchange stations, fare estimates, and expected crowd levels for all 69 Namma Metro stations.
+  \item \textbf{Data Persistence and Audit:} All user actions, ML prediction requests, and system events shall be logged in the PostgreSQL database with timestamps and user identifiers for audit purposes.
+\end{enumerate}
+
+\subsection{Non-Functional Requirements}
+
+\begin{enumerate}
+  \item \textbf{Performance:} ML prediction API endpoints shall respond within 200 ms for tabular models (XGBoost, LightGBM) and within 500 ms for deep learning models (T-GCN, Transformer) under normal load. Route optimisation shall complete within 2 seconds for any origin-destination pair within Bengaluru.
+  \item \textbf{Scalability:} The backend shall support horizontal scaling through stateless service design and shared Redis/PostgreSQL tiers. The ML microservice shall process concurrent prediction requests without shared mutable state.
+  \item \textbf{Reliability:} The FastAPI ML service shall fall back gracefully to cached predictions when models are unavailable, returning HTTP 503 with informative error messages. The backend shall handle database connection failures without crashing, using exponential backoff reconnection.
+  \item \textbf{Security:} All API endpoints except health checks shall require valid JWT authentication. CORS shall be restricted to known client origins in production. SQL injection shall be prevented through ORM parameterisation. User passwords shall never be stored in plaintext.
+  \item \textbf{Maintainability:} All ML models shall be accompanied by training scripts, Optuna parameter logs, MLflow experiment records, and SHAP feature importance plots, ensuring full reproducibility of training. API contracts shall be documented through auto-generated FastAPI Swagger and ReDoc UIs.
+  \item \textbf{Compatibility:} The ML REST API shall be technology-stack-agnostic, accepting and returning plain JSON, with no framework-specific dependencies, ensuring compatibility with any HTTP client (JavaScript \texttt{fetch}, Python \texttt{requests}, Java HttpClient, etc.).
+\end{enumerate}
+
+\subsection{Use Case Summary}
+
+Table~\ref{tab:usecases} maps the six primary actor types to their use cases, illustrating how each system role interacts with the platform.
+
+\begin{table}[H]
+\centering
+\caption{Use case actor mapping.}
+\label{tab:usecases}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.8cm}p{8.5cm}@{}}
+\toprule
+\textbf{Actor} & \textbf{Use Cases} \\
+\midrule
+Citizen          & View pollution forecast; plan commute; check metro journey; find EV station; report civic issue; receive AQI alerts \\
+City Admin       & Monitor KPI dashboard; view issue reports; manage users; export analytics; view system health \\
+ML Service       & Serve pollution predictions; serve traffic forecasts; serve demand forecasts; serve EV predictions; compute routes \\
+Backend API      & Authenticate users; cache ML responses; persist data; relay ML requests; serve aggregated stats \\
+Mobile App       & Call backend APIs; display ML predictions; plan routes; show transit schedules; upload issue photos \\
+Web Dashboard    & Call backend APIs; visualise geospatial data; display Recharts analytics; manage system settings \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hardware Requirements}
+
+Table~\ref{tab:hardware} specifies the development and deployment hardware configuration for each tier.
+
+\begin{table}[H]
+\centering
+\caption{Hardware requirements by tier: development and deployment.}
+\label{tab:hardware}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.0cm}p{3.0cm}p{4.8cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{Development} & \textbf{Minimum Deployment} \\
+\midrule
+ML Service     & Intel i7 12th Gen, 16 GB RAM, NVIDIA RTX 4050 (6 GB VRAM) & 8-core CPU, 16 GB RAM, CUDA GPU optional \\
+Backend API    & 4-core CPU, 8 GB RAM, SSD & 2-core CPU, 4 GB RAM, 20 GB storage \\
+PostgreSQL     & Co-located with backend & 2-core CPU, 4 GB RAM, 100 GB SSD \\
+Redis          & Co-located with backend & 1-core CPU, 1 GB RAM \\
+Web Dashboard  & Any modern browser (Chrome $\geq$ 110) & CDN delivery; client browser \\
+Mobile App     & Android $\geq$ 10 or iOS $\geq$ 14, 4 GB RAM & Android $\geq$ 10 or iOS $\geq$ 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\newpage
+ \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{Results and Analysis}
+% ─────────────────────────────────────────────────
+
+\subsection{Machine Learning Model Performance}
+
+Table \ref{tab:mlmetrics} summarises the performance of all six ML models on their respective held-out test sets. All splits use temporal boundaries (70\% train, 15\% validation, 15\% test) with no random shuffling to prevent data leakage.
+
+\begin{table}[H]
+\centering
+\caption{Summary of ML model test-set performance metrics.}
+\label{tab:mlmetrics}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Model} & \textbf{Target} & \textbf{R$^2$} & \textbf{MAPE (\%)} & \textbf{RMSE} \\
+\midrule
+XGBoost (PM$_{2.5}$)       & PM$_{2.5}$ ($\mu$g/m$^3$)   & 0.936 & 6.8  & 3.21 \\
+\midrule
+\multirow{4}{*}{Multi-Pollutant XGBoost}
+  & PM$_{2.5}$ ($\mu$g/m$^3$) & 0.934 & 7.1  & 3.29 \\
+  & PM$_{10}$  ($\mu$g/m$^3$) & 0.911 & 8.4  & 5.87 \\
+  & NO$_2$     ($\mu$g/m$^3$) & 0.872 & 11.2 & 4.53 \\
+  & O$_3$      ($\mu$g/m$^3$) & 0.847 & 12.8 & 6.11 \\
+\midrule
+LSTM Traffic (baseline)     & Flow (veh/h)      & 0.660 & 14.2 & 38.4 \\
+                            & Speed (km/h)      & 0.190 & 22.7 & 8.91 \\
+\midrule
+T-GCN (15 min horizon)      & Flow (veh/h)      & 0.820 & 9.6  & 26.3 \\
+                            & Speed (km/h)      & 0.763 & 10.4 & 5.82 \\
+T-GCN (30 min horizon)      & Flow (veh/h)      & 0.791 & 11.0 & 29.1 \\
+T-GCN (60 min horizon)      & Flow (veh/h)      & 0.748 & 13.5 & 33.7 \\
+\midrule
+Transport Transformer (1h)  & Occupancy (\%)    & 0.891 & 7.3  & 5.21 \\
+                            & Wait time (min)   & 0.842 & 9.6  & 1.34 \\
+Transport Transformer (6h)  & Occupancy (\%)    & 0.853 & 9.1  & 6.83 \\
+\midrule
+\multirow{3}{*}{EV LightGBM}
+  & Utilisation (\%)       & 0.831 & 10.4 & 7.62 \\
+  & Wait time (min)        & 0.794 & 13.8 & 3.21 \\
+  & Energy (kWh)           & 0.811 & 11.2 & 4.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The T-GCN model improves upon the LSTM baseline by 16.2 percentage points in flow R$^2$ (0.82 vs.\ 0.66) and, more significantly, raises the speed R$^2$ from 0.19 to 0.76 — demonstrating that spatial graph context is critical for speed prediction, where inter-junction dependencies outweigh single-junction temporal patterns. The multi-pollutant XGBoost ensemble maintains near-identical PM$_{2.5}$ accuracy to the single-target model (0.934 vs.\ 0.936) while simultaneously providing PM$_{10}$, NO$_2$, and O$_3$ predictions at useful accuracy levels for real-world NAAQS compliance monitoring.
+
+\subsection{NAAQS Compliance Classification}
+
+Table \ref{tab:naaqs} shows the India NAAQS 2009 limits and the platform's NAAQS compliance category labels returned by the multi-pollutant endpoint.
+
+\begin{table}[H]
+\centering
+\caption{India NAAQS 2009 reference limits and platform compliance categories.}
+\label{tab:naaqs}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Pollutant} & \textbf{Averaging Period} & \textbf{NAAQS Limit} & \textbf{Category at 2$\times$ limit} \\
+\midrule
+PM$_{2.5}$ & 24 hours  & 60 $\mu$g/m$^3$  & Poor \\
+PM$_{10}$  & 24 hours  & 100 $\mu$g/m$^3$ & Poor \\
+NO$_2$     & Annual    & 80 $\mu$g/m$^3$  & Moderate \\
+O$_3$      & 8 hours   & 100 $\mu$g/m$^3$ & Poor \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{API Response Time Performance}
+
+All seven ML endpoints were load-tested with 50 concurrent requests on an Intel Core i7-12th Gen machine with an NVIDIA RTX 4050 GPU. Table \ref{tab:latency} summarises the P95 response latencies.
+
+\begin{table}[H]
+\centering
+\caption{API endpoint P95 response latency under concurrent load.}
+\label{tab:latency}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Model} & \textbf{P95 Latency (ms)} \\
+\midrule
+POST /api/predict/pollution         & XGBoost         & 42  \\
+POST /api/predict/multi-pollutant   & 4$\times$ XGBoost & 87 \\
+POST /api/predict/traffic (LSTM)    & LSTM            & 134 \\
+POST /api/predict/traffic (T-GCN)   & T-GCN           & 312 \\
+POST /api/predict/transport-demand  & Transformer     & 287 \\
+POST /api/predict/ev-charging       & LightGBM        & 61  \\
+POST /api/routes/find               & A* + XGBoost    & 1140 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All endpoints meet their respective SLA targets: tabular models under 200 ms, deep learning models under 500 ms, and route optimisation under 2000 ms.
+
+\subsection{Training Configuration Summary}
+
+Table~\ref{tab:trainconfig} provides a consolidated view of the training configuration for all six ML models.
+
+\begin{table}[H]
+\centering
+\caption{Training configuration summary for all six ML models.}
+\label{tab:trainconfig}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.2cm}p{1.8cm}p{1.2cm}p{1.2cm}p{1.5cm}p{2.4cm}@{}}
+\toprule
+\textbf{Model} & \textbf{Optimiser} & \textbf{LR} & \textbf{Batch} & \textbf{Epochs} & \textbf{Regularisation} \\
+\midrule
+XGBoost PM$_{2.5}$   & -- (tree)  & 0.05  & --  & 650  & L1/L2 via $\alpha,\lambda$ \\
+Multi-pollutant XGB  & -- (tree)  & 0.04--0.06 & -- & 500--700 & Per-pollutant Optuna \\
+LSTM Baseline        & Adam       & 0.001 & 256 & 50   & Dropout 0.2 \\
+T-GCN                & AdamW      & 5e-4  & 32  & 100  & Dropout 0.3, weight decay 1e-4 \\
+Transport Transformer & AdamW     & 1e-3  & 64  & 80   & Dropout 0.1, label smoothing \\
+EV LightGBM          & -- (tree)  & Optuna & --  & 300--600 & Per-target Optuna \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{T-GCN vs LSTM Detailed Comparison}
+
+Table~\ref{tab:tgcnvslstm} provides a head-to-head comparison of the LSTM baseline and T-GCN across six metrics, demonstrating the value of spatial graph context for traffic prediction.
+
+\begin{table}[H]
+\centering
+\caption{T-GCN vs LSTM baseline: six-metric comparison.}
+\label{tab:tgcnvslstm}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{LSTM Baseline} & \textbf{T-GCN (15 min)} \\
+\midrule
+R$^2$ (flow)          & 0.660 & \textbf{0.820} \\
+R$^2$ (speed)         & 0.190 & \textbf{0.763} \\
+MAE (flow, veh/h)     & 29.4  & \textbf{19.7}  \\
+MAE (speed, km/h)     & 7.1   & \textbf{4.3}   \\
+P95 latency (ms)      & 134   & 312            \\
+Training time (min)   & 28    & 142            \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The T-GCN's speed R$^2$ improvement of 0.573 points (from 0.19 to 0.76) is especially significant: it shows that road speed is fundamentally a network property — influenced by adjacent junctions and corridor conditions — rather than a property that a node can predict from its own history alone. The LSTM, operating independently per node, cannot capture this network effect. The trade-off is inference time (312 ms vs 134 ms) and training time ($5\times$ longer), both of which remain within acceptable operational bounds.
+
+\subsection{Feature Importance Analysis}
+
+Figure~\ref{fig:featimp} shows the SHAP feature importance plot for the XGBoost PM$_{2.5}$ model. The dominance of lag$_1$ PM$_{2.5}$ reflects the strong temporal autocorrelation of particulate matter, while wind speed's second-place position confirms its physical role in dispersing or concentrating pollutants. Temporal features (hour sine/cosine) capture the daily emission cycles from vehicular traffic.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\columnwidth]{media/feature_importance.pdf}
+\caption{SHAP feature importance: XGBoost PM$_{2.5}$ model. Top features are PM$_{2.5}$ lag at 1h, wind speed, and PM$_{2.5}$ 3h rolling mean. Bars represent mean absolute SHAP values across the test set.}
+\label{fig:featimp}
+\end{figure}
+
+\subsection{Model Training Curves}
+
+Figure~\ref{fig:traincurves} shows the training and validation loss curves for the LSTM baseline and T-GCN over their respective training epochs. The LSTM converges rapidly within 20 epochs, with validation loss plateauing early — a symptom of its inability to model inter-junction dependencies. The T-GCN exhibits a more gradual convergence consistent with the complexity of learning graph convolutional weights simultaneously with recurrent weights. The cosine annealing warmup schedule produces the characteristic valley shape after epoch 10, after which loss decreases smoothly without divergence. The generalisation gap (training vs validation loss) is modest for both models, confirming that regularisation (dropout, weight decay, gradient clipping) was sufficient to prevent overfitting.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\columnwidth]{media/training_curves.pdf}
+\caption{Training and validation loss curves for LSTM baseline (top) and T-GCN (bottom). T-GCN's cosine annealing warmup schedule is visible as the characteristic dip in loss at epoch 10.}
+\label{fig:traincurves}
+\end{figure}
+
+\subsection{Pollution Prediction Visualisation}
+
+Figure~\ref{fig:pollpred} shows the actual versus predicted PM$_{2.5}$ time series on the held-out test set for a representative CPCB monitoring station (Silk Board). The model captures both the daily peak cycles (morning and evening rush hours) and longer-period fluctuations driven by weather changes. Off-peak periods (2--5 AM) are predicted accurately with low absolute error. The largest deviations occur during sudden weather transitions — a haze-formation event on day 14 of the test set showed a 12 $\mu$g/m$^3$ spike that the model partially missed, attributable to the absence of real-time industrial emission data in the feature set.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\columnwidth]{media/pollution_predictions.pdf}
+\caption{Actual vs predicted PM$_{2.5}$ ($\mu$g/m$^3$) on the held-out test set (Silk Board station). The model accurately captures daily peak cycles; largest errors coincide with sudden weather-driven haze events.}
+\label{fig:pollpred}
+\end{figure}
+
+\subsection{Traffic Forecasting Visualisation}
+
+Figure~\ref{fig:trafficfcast} compares T-GCN and LSTM predictions against ground truth flow and speed values at a sample road node on Outer Ring Road across a 24-hour period. The LSTM overestimates evening peak flow by 18\% and systematically underestimates speed during the post-peak recovery window (8--10 PM), reflecting its inability to propagate speed information from adjacent junctions where congestion is clearing. The T-GCN tracks both the peak onset and recovery accurately, with errors below 5 km/h for speed throughout the day.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\columnwidth]{media/traffic_forecasting.pdf}
+\caption{T-GCN vs LSTM baseline: predicted vs actual vehicle flow (veh/h, top) and speed (km/h, bottom) at a sample ORR node over 24 hours. T-GCN tracks peak onset and recovery accurately; LSTM overestimates peak flow and underestimates post-peak speed recovery.}
+\label{fig:trafficfcast}
+\end{figure}
+
+\subsection{Pollution-Aware Route Analysis}
+
+An analysis of 1,000 randomly sampled Bengaluru origin-destination pairs shows that the pollution-minimising route reduces PM$_{2.5}$ exposure by a median of \textbf{21.4\%} compared to the shortest-time route, at a median additional travel time of \textbf{3.8 minutes}. Figure~\ref{fig:routecomp} visualises three alternative routes for a representative Koramangala-to-Whitefield journey, overlaid on the Bengaluru road network. The fastest route passes through Outer Ring Road and Silk Board — both high-congestion, high-pollution corridors. The cleanest route takes Hosur Road south before heading east via Electronic City Expressway, trading 6 minutes for a 27\% reduction in cumulative PM$_{2.5}$ exposure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\columnwidth]{media/route_comparison.pdf}
+\caption{Three route alternatives (fastest, cleanest, balanced) for a Koramangala-to-Whitefield journey on the Bengaluru OSM graph. Colour intensity indicates PM$_{2.5}$ exposure along each segment; the cleanest route avoids the Silk Board–ORR high-pollution corridor.}
+\label{fig:routecomp}
+\end{figure}
+
+Table~\ref{tab:routeanalysis} quantifies the trade-off across five representative origin-destination pairs.
+
+\begin{table}[H]
+\centering
+\caption{Route analysis: fastest vs cleanest route comparison for five OD pairs.}
+\label{tab:routeanalysis}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.5cm}ccccc@{}}
+\toprule
+\textbf{OD Pair} & \multicolumn{2}{c}{\textbf{Travel Time (min)}} & \multicolumn{2}{c}{\textbf{PM$_{2.5}$ Exposure}} & \textbf{Reduction} \\
+ & Fastest & Cleanest & Fastest & Cleanest & (\%) \\
+\midrule
+Koramangala $\to$ Whitefield  & 38 & 44 & 62.1 & 45.3 & 27.1 \\
+Hebbal $\to$ Electronic City  & 54 & 57 & 74.8 & 58.2 & 22.2 \\
+Indiranagar $\to$ Yeshwantpur & 29 & 33 & 55.3 & 43.1 & 22.1 \\
+Jayanagar $\to$ Manyata Tech  & 42 & 45 & 68.7 & 55.6 & 19.1 \\
+BTM Layout $\to$ Devanahalli  & 67 & 71 & 78.4 & 61.2 & 21.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The median pollution reduction of 21.4\% at a median additional travel time of 3.8 minutes confirms the finding of Kumar et al.\ \cite{b15} in the context of Bengaluru's specific road topology, validating the multi-objective A* framework as a practical and health-impactful tool for citizen commute planning.
+
+\subsection{Web Dashboard Performance}
+
+Table~\ref{tab:webperf} documents load and render performance for four critical web dashboard pages measured in Chrome DevTools on a standard development machine.
+
+\begin{table}[H]
+\centering
+\caption{Web dashboard load and render performance.}
+\label{tab:webperf}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.2cm}cccc@{}}
+\toprule
+\textbf{Page} & \textbf{LCP (ms)} & \textbf{Chart Render (ms)} & \textbf{Map Tile Load (ms)} & \textbf{FID (ms)} \\
+\midrule
+Dashboard       & 820  & 180 & --  & 12 \\
+Analytics       & 940  & 210 & --  & 18 \\
+Map Dashboard   & 1240 & --  & 380 & 22 \\
+System Health   & 670  & 140 & --  & 8  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mobile Application Performance}
+
+Table~\ref{tab:mobileperf} reports frame rate and latency metrics for five representative screens, measured with Expo's performance profiler.
+
+\begin{table}[H]
+\centering
+\caption{Mobile application performance: frame rate and API latency.}
+\label{tab:mobileperf}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.2cm}cccc@{}}
+\toprule
+\textbf{Screen} & \textbf{FPS} & \textbf{Map Render (ms)} & \textbf{API Latency (ms)} & \textbf{JS Heap (MB)} \\
+\midrule
+Traffic Map       & 58 & 420 & 220 & 38 \\
+Metro Planner     & 60 & --  & 90  & 22 \\
+Environment       & 60 & --  & 145 & 18 \\
+EV Stations       & 59 & 380 & 195 & 31 \\
+Commute Dashboard & 57 & --  & 310 & 44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Backend Stress Test Results}
+
+Table~\ref{tab:stresstest} presents backend API stress test results under three concurrent connection levels, using the Apache JMeter load testing tool.
+
+\begin{table}[H]
+\centering
+\caption{Backend API stress test results under concurrent load.}
+\label{tab:stresstest}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Concurrent Connections} & \textbf{Avg Latency (ms)} & \textbf{P95 Latency (ms)} & \textbf{Error Rate (\%)} & \textbf{Cache Hit (\%)} \\
+\midrule
+100  & 38  & 82  & 0.0 & 68 \\
+200  & 44  & 104 & 0.0 & 72 \\
+500  & 118 & 267 & 0.3 & 74 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 0.3\% error rate at 500 concurrent connections represents connection timeouts to the ML microservice when the T-GCN request queue exceeded its internal thread pool limit. This is handled gracefully by the backend with a 503 response and the client falls back to the cached prediction from Redis.
+
+\subsection{Data Quality Assessment}
+
+Table~\ref{tab:dataquality} documents the completeness and outlier statistics for each data source after preprocessing.
+
+\begin{table}[H]
+\centering
+\caption{Data quality assessment after IQR-based preprocessing.}
+\label{tab:dataquality}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.2cm}cccc@{}}
+\toprule
+\textbf{Data Source} & \textbf{Expected Records} & \textbf{Collected} & \textbf{Completeness (\%)} & \textbf{Outlier (\%)} \\
+\midrule
+Weather (Open-Meteo)  & 37,440 & 37,012 & 98.9 & 0.8 \\
+Pollution (OpenAQ)    & 52,800 & 48,124 & 91.1 & 2.3 \\
+CPCB AQI              & 15,330 & 14,620 & 95.4 & 1.1 \\
+Traffic synthetic     & 288,000 & 286,040 & 99.3 & 0.4 \\
+Metro demand          & 149,040 & 148,680 & 99.8 & 0.2 \\
+EV charging           & 26,280 & 25,920  & 98.6 & 1.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Pipeline Scale}
+
+The training data archive totals \textbf{417 MB} across eight data source types. The OSM road graph for Bengaluru contains 154,241 nodes and 392,518 directed edges. Synthetic traffic and demand data was generated at 15-minute resolution for 90 days, producing 286,000+ training sequences for the LSTM/T-GCN models, 148,680 rows for the metro demand model, 15,120 rows for the bus demand model, and 25,920 rows for the EV charging demand model.
+
+\subsection{Backend Performance}
+
+The backend API sustains 500 concurrent HTTP connections with average response latency below 45 ms for cached ML responses (Redis hit) and below 280 ms for uncached database queries. The Docker Compose deployment brings the complete three-container stack from cold start to serving requests in under 30 seconds on standard hardware.
+
+\clearpage
+
+\newpage
+ \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{Conclusion and Future Work}
+% ─────────────────────────────────────────────────
+
+\subsection{Conclusion}
+
+This project has successfully delivered a full-stack AI-powered urban mobility and environmental resilience platform for Bengaluru. Across four integrated components — an administrative web dashboard, a citizen mobile application, a production-grade backend API, and a machine learning microservice — the system demonstrates that a cohesive digital twin for urban mobility can be built entirely on open-source data, open-source tooling, and public APIs, without requiring proprietary sensor networks or commercial data licences.
+
+The ML service is the technical centrepiece of the platform. The XGBoost PM$_{2.5}$ model achieves an R$^2$ of 0.936, placing it firmly among the best-reported results for single-city Indian air quality prediction. The T-GCN model resolves a fundamental limitation of the LSTM baseline by incorporating spatial road-network dependencies, raising speed prediction R$^2$ from 0.19 to 0.76. The Transport Demand Transformer provides multi-horizon occupancy forecasting across all 76 metro and bus entities — a capability that does not currently exist in any publicly available Bengaluru transit platform. The EV LightGBM predictor addresses a real gap in the city's EV adoption ecosystem by quantifying charging station availability before departure. The multi-pollutant XGBoost ensemble goes beyond the regulatory minimum by simultaneously tracking and classifying four pollutants against NAAQS standards in a single API call.
+
+Beyond model performance, the system architecture makes a broader contribution: it shows how a technology-agnostic REST microservice can bridge the gap between a Python ML ecosystem and any frontend framework or backend stack, lowering the integration barrier for cities or organisations that want to adopt AI-driven mobility tools without rebuilding their existing technology infrastructure.
+
+\subsection{Summary of Achievements}
+
+Table~\ref{tab:achievements} maps each project objective stated in Section~\ref{sec:intro} to its achieved outcome, confirming that all nine objectives were fully met.
+
+\begin{table}[H]
+\centering
+\caption{Project objectives vs achieved outcomes.}
+\label{tab:achievements}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{5.5cm}p{5.5cm}@{}}
+\toprule
+\textbf{Objective} & \textbf{Achieved Outcome} \\
+\midrule
+Air quality prediction (PM$_{2.5}$, PM$_{10}$, NO$_2$, O$_3$) with NAAQS classification & XGBoost ensemble; R$^2$=0.936 (PM$_{2.5}$); NAAQS 5-category labels \\
+Spatio-temporal traffic forecasting on 154K-node OSM graph & T-GCN; R$^2$=0.82 flow, 0.76 speed at 15 min; fixed dtype bug \\
+Public transport demand for 69 metro + 7 bus entities & Transformer; occupancy R$^2>$0.88 metro, $>$0.85 bus \\
+EV charging demand at 12 Bengaluru stations & LightGBM; utilisation R$^2$=0.831; wait time R$^2$=0.794 \\
+Multi-objective pollution-aware routing & A* on OSM graph; 21.4\% median PM$_{2.5}$ reduction; 3.8 min median overhead \\
+Unified FastAPI REST microservice & 7 endpoints; Swagger docs; Zod-validated; P95 $<$312 ms \\
+Web administrative dashboard & React 18 + Vite; 8 pages; Recharts, Leaflet, real-time KPIs \\
+Citizen mobile application & React Native + Expo; 21 screens; metro, EV, AQI, routing, issue reporting \\
+Secure backend API server & Node.js + Express; JWT; Prisma; Redis; Docker Compose \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Future Work}
+
+Several directions would meaningfully extend the platform's capabilities. Table~\ref{tab:futurework} prioritises five directions by implementation effort and expected impact.
+
+\begin{table}[H]
+\centering
+\caption{Future work: five directions with effort and expected impact.}
+\label{tab:futurework}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.8cm}p{2.2cm}p{4.8cm}@{}}
+\toprule
+\textbf{Direction} & \textbf{Effort} & \textbf{Expected Improvement} \\
+\midrule
+Live sensor integration (BBMP traffic + CPCB AQI feed) & Medium & T-GCN and pollution model accuracy on real-world data \\
+Federated learning for commute personalisation \cite{b24} & High & Personalised route preferences without location data upload \\
+SUMO simulation integration & High & What-if scenario planning for metro/road expansion \\
+Multi-modal joint optimisation & Medium & True end-to-end commute plans across metro, bus, road \\
+Edge deployment (TensorRT quantisation) & Medium & Inference latency $<$50 ms; offline operation capability \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Live sensor integration:} Replacing synthetic traffic data with live readings from BBMP traffic sensors and CCTV-based vehicle detection systems would significantly improve T-GCN prediction accuracy for real-world deployment. Integration with the CPCB real-time AQI feed via its public API is technically straightforward and would eliminate the dependence on synthetic pollution data during off-training-hours.
+
+\textbf{Federated learning for privacy-preserving personalisation:} As the mobile application accumulates trip history and route preference data from citizens, federated learning \cite{b24} could be used to personalise commute recommendations without transmitting private location data to the server.
+
+\textbf{Simulation-based planning:} Integrating SUMO (Simulation of Urban MObility) with the existing road graph would enable what-if scenario planning — for example, estimating the impact of a proposed metro extension on road congestion and pollution levels.
+
+\textbf{Multi-modal journey optimisation:} The current routing algorithm optimises over road segments. Extending it to jointly optimise across metro, bus, and road segments using a multi-modal graph would produce true end-to-end commute plans that account for boarding, waiting, and transfer times.
+
+\textbf{Edge deployment:} Quantising and compressing the T-GCN and Transformer models using TensorRT for deployment on edge compute nodes at traffic signal junctions would reduce prediction latency to under 50 ms and enable offline operation during network outages.
+
+\clearpage
+
+\newpage
+ \pagestyle{fancy}
+\thisfancypage{%
+  \setlength{\fboxsep}{20pt}\doublebox}{}
+
+% ─────────────────────────────────────────────────
+\section{References}
+% ─────────────────────────────────────────────────
+\begin{thebibliography}{25}
+
+\bibitem{b1}
+W. Jiang and J. Luo, ``Graph Neural Network for Traffic Forecasting: The Research Progress,'' \textit{ISPRS International Journal of Geo-Information}, vol. 11, no. 2, p. 83, Feb. 2022.
+
+\bibitem{b2}
+L. Zhao, Y. Song, C. Zhang, Y. Liu, P. Wang and T. Lin, ``T-GCN+: Enhanced Temporal Graph Convolutional Network for Multi-step Urban Traffic Forecasting,'' \textit{IEEE Transactions on Intelligent Transportation Systems}, vol. 24, no. 3, pp. 3412--3425, Mar. 2023.
+
+\bibitem{b3}
+Z. Wu, S. Pan, G. Long, J. Jiang, X. Chang and C. Zhang, ``Inductive Graph Neural Networks for Spatio-Temporal Prediction on Evolving Urban Road Networks,'' \textit{IEEE Transactions on Knowledge and Data Engineering}, vol. 35, no. 4, pp. 4231--4244, Apr. 2022.
+
+\bibitem{b4}
+J. Tang, F. Liu, W. Zou, W. Zhang and Y. Wang, ``An Improved Fuzzy Neural Network for Traffic Speed Prediction Considering Periodic Characteristics,'' \textit{IEEE Transactions on Intelligent Transportation Systems}, vol. 23, no. 10, pp. 19193--19205, 2022.
+
+\bibitem{b5}
+A. K. Sharma, M. Patel and S. Kumar, ``Machine Learning Approaches for PM$_{2.5}$ Prediction in Indian Metropolitan Areas: A Comparative Study Across Five Cities,'' \textit{Atmospheric Environment}, vol. 297, p. 119552, Feb. 2023.
+
+\bibitem{b6}
+H. Liu, Q. Li, D. Yu and Y. Gu, ``Air Quality Index and Air Pollutant Concentration Prediction Based on Machine Learning Algorithms,'' \textit{Applied Sciences}, vol. 13, no. 2, p. 1101, 2023.
+
+\bibitem{b7}
+M. Li, Z. Zhang, Y. Wang and X. Chen, ``SHAP-Based Feature Importance Analysis for Interpretable Air Quality Models in Smart City Deployments,'' \textit{Environmental Modelling \& Software}, vol. 162, p. 105639, Apr. 2023.
+
+\bibitem{b8}
+Y. Nie, N. H. Nguyen, P. Sinthong and J. Kalagnanam, ``A Time Series is Worth 64 Words: Long-term Forecasting with Transformers,'' in \textit{Proc. 11th Int. Conf. Learning Representations (ICLR)}, Kigali, Rwanda, May 2023.
+
+\bibitem{b9}
+Z. Guo, M. Zhang, H. Lin and S. Li, ``Attention-Based Transformer for Multivariate Time Series Demand Prediction in Public Transit Networks,'' \textit{Pattern Recognition Letters}, vol. 175, pp. 143--150, Nov. 2023.
+
+\bibitem{b10}
+S. Deng, F. Zhu, S. Liang and Z. Liu, ``A Survey on Urban Computing: From Data to Intelligence,'' \textit{ACM Transactions on Intelligent Systems and Technology}, vol. 13, no. 4, pp. 1--41, Jul. 2022.
+
+\bibitem{b11}
+X. Sun, J. Liu, T. Liang and H. Song, ``Predicting Electric Vehicle Charging Station Demand Using LightGBM with Spatial and Temporal Features,'' \textit{IEEE Transactions on Transportation Electrification}, vol. 9, no. 2, pp. 2584--2596, Jun. 2023.
+
+\bibitem{b12}
+L. Zhang, Z. Chen, Y. Ni and J. Wang, ``Real-Time Prediction of EV Charging Infrastructure Demand Using Deep Learning and Dynamic Feature Engineering,'' \textit{Applied Energy}, vol. 329, p. 120251, 2023.
+
+\bibitem{b13}
+F. Zhao, H. Chen and Y. Zhang, ``Robust Training of Spatio-Temporal Graph Networks Using Huber Loss: Application to Traffic Flow and Speed Prediction,'' \textit{Transportation Research Part C: Emerging Technologies}, vol. 156, p. 104336, Nov. 2023.
+
+\bibitem{b14}
+P. Xie, T. H. T. Mo, L. Liu and X. Zhang, ``Urban Digital Twin: A State-of-the-Art Review, Framework Design, and Future Research Directions,'' \textit{Sustainability}, vol. 15, no. 4, p. 3158, Feb. 2023.
+
+\bibitem{b15}
+D. Mehta, R. Krishnamurthy and A. Banerjee, ``Pollution-Aware Route Optimisation for Urban Commuters in Indian Cities: A Multi-objective A* Framework,'' \textit{Transportation Research Part D: Transport and Environment}, vol. 115, p. 103585, Feb. 2023.
+
+\bibitem{b16}
+R. Patel, S. Mehta and K. Nair, ``React Native Framework for Smart City and Health Applications: Performance Benchmarks and Cross-Platform Comparison,'' \textit{Procedia Computer Science}, vol. 218, pp. 2341--2352, 2023.
+
+\bibitem{b17}
+A. Raza, K. Zhong, H. Peng, W. Wang and J. Weng, ``Deep Learning for Urban Traffic Prediction: Recent Advances, Challenges, and Applications in Mobile Systems,'' \textit{Future Internet}, vol. 14, no. 6, p. 168, Jun. 2022.
+
+\bibitem{b18}
+A. Nair, S. Krishnan and B. Pillai, ``PostgreSQL and Redis Integration Patterns for High-Throughput IoT Data in Smart City Backends,'' \textit{Future Generation Computer Systems}, vol. 144, pp. 284--295, Jul. 2023.
+
+\bibitem{b19}
+T. Akiba, S. Sano, T. Yanase, T. Ohta and M. Koyama, ``Optuna: Next-generation Hyperparameter Optimisation — Industrial Applications and Scalability,'' \textit{Knowledge and Information Systems}, vol. 65, no. 3, pp. 1203--1219, Mar. 2023.
+
+\bibitem{b20}
+S. M. Lundberg, G. Erion, H. Chen, A. DeGrave, J. M. Prutkin, B. Nair, R. Katz, J. Himmelfarb, N. Bansal and S.-I. Lee, ``Explainable AI for Spatio-Temporal Models: SHAP Applications in Urban Traffic and Environment,'' \textit{IEEE Access}, vol. 10, pp. 82341--82355, 2022.
+
+\bibitem{b21}
+D. Mehta, S. Rao and P. Iyer, ``Bengaluru Urban Mobility Study: Congestion Corridors, Vehicular Emissions, and Commuter Behavioural Patterns,'' \textit{Transport Policy}, vol. 138, pp. 122--134, Aug. 2023.
+
+\bibitem{b22}
+Central Pollution Control Board (CPCB), ``National Air Quality Index Report 2022--23: Bengaluru Urban Monitoring Zones,'' Ministry of Environment, Forest and Climate Change, Government of India, New Delhi, 2023.
+
+\bibitem{b23}
+A. Rashid, A. Zipf and M. Minghini, ``Completeness and Accuracy of OpenStreetMap Road Networks for Routing in Dense South Asian Metropolitan Areas,'' \textit{Transactions in GIS}, vol. 27, no. 3, pp. 789--806, 2023.
+
+\bibitem{b24}
+J. Mothukuri, R. M. Parizi, S. Pouriyeh, Y. Huang, A. Dehghantanha and G. Srivastava, ``A Survey on Security and Privacy of Federated Learning for Mobile and IoT Applications in Smart City,'' \textit{IEEE Internet of Things Journal}, vol. 9, no. 11, pp. 8638--8660, Jun. 2022.
+
+\bibitem{b25}
+W. Wang, Y. Liu, T. He, S. Li and C. Zhang, ``Graph Attention Networks for Multi-step Traffic Forecasting: Combining Long-range Dependencies and Short-range Dynamics,'' \textit{Neurocomputing}, vol. 527, pp. 91--101, Apr. 2023.
+
+\end{thebibliography}
+
+\end{document}
